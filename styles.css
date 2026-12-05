@@ -448,3 +448,106 @@ h1,h2,.page-hero h1,.hero h1{letter-spacing:-.02em!important}
   .consulting-site *::before,
   .consulting-site *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Consulting: navegación centrada y pie de página organizado */
+.consulting-site .header.consulting-header{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+  align-items:center;gap:18px;min-height:116px;padding:12px clamp(20px,4vw,64px);flex-wrap:nowrap;
+}
+.consulting-site .consulting-header .brand-logo{
+  grid-column:1;grid-row:1;justify-self:start;width:190px;flex:0 0 190px;
+}
+.consulting-site .consulting-header .header-main{
+  grid-column:2;grid-row:1;display:flex;width:100%;min-width:0;align-items:center;justify-content:center;gap:10px;
+}
+.consulting-site .consulting-header .identity-switch{
+  width:max-content;justify-content:center;margin:0 auto;flex:0 0 auto;
+}
+.consulting-site .consulting-header .main-nav{
+  display:flex;width:100%;min-width:0;min-height:32px;align-items:center;justify-content:center;
+  flex-wrap:nowrap;gap:clamp(9px,1.25vw,17px);overflow:visible;
+}
+.consulting-site .consulting-header .main-nav>a{flex:0 0 auto;white-space:nowrap;font-size:12px;line-height:1.25}
+.consulting-site .consulting-header .head-cta{
+  grid-column:3;grid-row:1;justify-self:end;margin:0;min-width:0;gap:10px;white-space:nowrap;
+}
+.consulting-site .consulting-header .head-cta .btn{min-height:40px;padding-inline:13px}
+.consulting-site .consulting-header .lang-toggle{flex:0 0 auto}
+.consulting-site .consulting-header .main-nav>a[aria-current="page"]{
+  color:#076B6F;text-decoration:underline;text-decoration-color:#076B6F;text-decoration-thickness:2px;text-underline-offset:6px;
+}
+
+/* Footer with clear Consulting links, direct contact and one-line social links. */
+.consulting-site .consulting-footer{padding:52px clamp(22px,6vw,88px) 24px}
+.consulting-site .consulting-footer .consulting-footer-main{
+  display:grid;grid-template-columns:minmax(190px,1.15fr) minmax(120px,.8fr) minmax(190px,1.1fr) minmax(260px,1.45fr);
+  gap:clamp(18px,3vw,44px);align-items:start;
+}
+.consulting-site .consulting-footer-main>div,.consulting-site .consulting-footer-main>nav{min-width:0}
+.consulting-site .consulting-footer-main>nav,
+.consulting-site .consulting-footer-main>.footer-contact,
+.consulting-site .consulting-footer-main>.ft-social{
+  display:flex;flex-direction:column;align-items:flex-start;gap:11px;
+}
+.consulting-site .consulting-footer-main h3{
+  margin:4px 0 7px;color:#D8E4E0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+}
+.consulting-site .consulting-footer-main .footer-contact>a{overflow-wrap:anywhere}
+.consulting-site .consulting-footer-main .footer-contact .btn{margin-top:5px}
+.consulting-site .consulting-footer-main .ft-social ul{
+  display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px;width:max-content;max-width:100%;
+}
+.consulting-site .consulting-footer-main .ft-social .soc{width:36px;height:36px;flex:0 0 36px}
+.consulting-site .consulting-footer-main .ft-social .soc svg{width:18px;height:18px}
+.consulting-site .consulting-footer .footer-bottom{margin-top:34px}
+
+@media(max-width:1050px){
+  .consulting-site .header.consulting-header{
+    grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px;padding-inline:22px;
+  }
+  .consulting-site .consulting-header .brand-logo{width:155px;flex-basis:155px}
+  .consulting-site .consulting-header .main-nav{gap:9px}
+  .consulting-site .consulting-header .main-nav>a{font-size:11px}
+  .consulting-site .consulting-header .head-cta{gap:7px}
+  .consulting-site .consulting-header .head-cta .btn{font-size:11px;padding-inline:9px}
+  .consulting-site .consulting-footer .consulting-footer-main{
+    grid-template-columns:minmax(170px,1fr) minmax(130px,.8fr) minmax(180px,1fr);
+  }
+  .consulting-site .consulting-footer-main>.ft-social{grid-column:1/-1}
+}
+@media(max-width:900px){
+  .consulting-site .header.consulting-header{
+    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;min-height:0;row-gap:10px;padding:12px 22px 10px;
+  }
+  .consulting-site .consulting-header .brand-logo{grid-column:1;grid-row:1;width:150px;flex-basis:150px}
+  .consulting-site .consulting-header .head-cta{grid-column:2;grid-row:1}
+  .consulting-site .consulting-header .header-main{
+    grid-column:1/-1;grid-row:2;width:100%;gap:8px;
+  }
+  .consulting-site .consulting-header .identity-switch{margin-inline:auto}
+  .consulting-site .consulting-header .main-nav{justify-content:center;gap:clamp(8px,2vw,16px)}
+}
+@media(max-width:680px){
+  .consulting-site .header.consulting-header{padding:11px 18px 9px;row-gap:9px}
+  .consulting-site .consulting-header .brand-logo{width:128px;flex-basis:128px}
+  .consulting-site .consulting-header .head-cta{gap:6px}
+  .consulting-site .consulting-header .head-cta .btn{min-height:36px;padding-inline:8px;font-size:10px}
+  .consulting-site .consulting-header .lang-toggle a{padding:6px 8px;font-size:11px}
+  .consulting-site .consulting-header .main-nav{gap:clamp(7px,2vw,12px);overflow-x:auto;scrollbar-width:none}
+  .consulting-site .consulting-header .main-nav::-webkit-scrollbar{display:none}
+  .consulting-site .consulting-header .main-nav>a{font-size:11px}
+  .consulting-site .consulting-footer{padding:42px 22px 22px}
+  .consulting-site .consulting-footer .consulting-footer-main{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 18px;
+  }
+  .consulting-site .consulting-footer-main>div:first-child{grid-column:1/-1}
+  .consulting-site .consulting-footer-main>.ft-social{grid-column:1/-1}
+  .consulting-site .consulting-footer-main .ft-social ul{gap:8px}
+}
+@media(max-width:360px){
+  .consulting-site .consulting-header .brand-logo{width:112px;flex-basis:112px}
+  .consulting-site .consulting-header .head-cta .btn{font-size:9px;padding-inline:6px}
+  .consulting-site .consulting-header .main-nav{gap:6px}
+  .consulting-site .consulting-header .main-nav>a{font-size:10px}
+}
