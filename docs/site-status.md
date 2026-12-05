@@ -1,23 +1,13 @@
-# VIDA sites — status (BORRADOR, 2026-12-05)
+# VIDA site status (2026-12-05)
 
-Both sites are on WordPress.com (ADR 0020), free plan, **unlaunched / coming-soon**. Preview links are kept out of git (ask Pedro). Previews expire 2027-01-04 unless edited.
+Production: https://vida-art-site.vercel.app (Vercel, deploys from `main`). The WordPress.com previews are dropped (Pedro, 2026-12-05).
 
-## VIDA Art Academy — blog_id 259464420 (agile-thing-moon.wpcomstaging.com)
-- Theme: Twenty Twenty-Five + global styles (Spanish palette: cream ground, flamenco red #9B1C2E primary, teal secondary, saffron decor), azulejo bands, motion CSS (hero glow, scroll reveal, hover, ruffle dividers; off under prefers-reduced-motion).
-- Logo: header (media 36) + site icon (media 37) from `brand/logo/`.
-- Pages ES: Inicio (6), Campus Norte/Centro/Sur (9/10/11), Inscripción (7), Tienda (27), Contacto (8). EN: /en (12), campuses (20/21/22), Enrollment (18), Store (30), Contact (19).
-- Fictional (labeled "Ejemplo"): 3 campuses, schedules, $99 prices (docs/claims.md row in jarvis-agency), uniform catalog, Studio Pro links ("#").
-- Store: catalog + "Pídelo por WhatsApp" only; no cart/checkout/card fields.
+## Live sections (ES `/`, EN `/en/`)
+Transparent sticky header with centered menu and ES|EN toggle · hero with a dancing flamenco silhouette · red/gold wave band · class photo grid (Danza 9, Música 6, all 4:3) · campus chooser linking to Studio Pro · events for institutions (email + WhatsApp) · VIDA Art Consulting + founder section · La Huella de España · ¿Por qué VIDA? · Tienda (leotards $21 / $23, order by WhatsApp) · contact · dark footer with official social logos.
+Enrollment: `/inscripcion/`, `/en/enrollment/` (4 steps, link out to Studio Pro, no forms).
 
-## VIDA Art Consulting — blog_id 259466196 (futuristic-turtle-wolf.wpcomstaging.com)
-- Same theme family, wine #6E1A2E primary, motion CSS. Logo pending.
-- Pages ES: Inicio (8), Servicios (9), La Huella de España (10, "por confirmar"), Nosotros (11), Contacto (12, mailto). EN twins 13–17.
-- Cross-linked with the Academy (header/footer).
-
-## Pending (owner / Pedro)
-1. Real campuses, schedules, prices (each price needs a claims row), Studio Pro deep links.
-2. Original logo vector; Consulting logo.
-3. Fonts (Fraunces / Source Sans 3 not bundled on free plan).
-4. Launch, paid plan, domains/DNS, WooCommerce for a real store — Pedro's call.
-5. Jetpack sharing/likes hidden by CSS; remove from page templates in the Site Editor.
-6. Unverified Consulting figures (30 años, 200+, 72 premios, 100% ingresos) left out until sourced.
+## Open items for Pedro / VIDA
+- Image consent for photos of minors (ship gate).
+- Hip Hop photo (card shows a placeholder; the available photo was excluded).
+- Confirm campus list, schedules and fees; Studio Pro classes active.
+- Social URLs taken from the current site: confirm each one.
