@@ -180,3 +180,10 @@ El problema principal de contraste no es el teal institucional: es el uso decora
 - Confirmar el enlace comercial definitivo de Consulting para el CTA, si debe seguir abriendo correo/teléfono o existe un proceso oficial distinto. No se crea un formulario.
 - Revisar los textos finales de servicios y traducciones con el equipo de VIDA antes de que el sitio se use como propuesta comercial definitiva.
 - Las capturas del preview de escritorio (1366px) y móvil (390px), incluidas las vistas con el menú desplegado, se adjuntan en la descripción del PR. Se tomaron sobre el deployment de preview de esta rama.
+
+
+## Ajuste posterior: navegación directa y footer
+
+La navegación definitiva de Consulting usa enlaces directos a las seis páginas existentes: Inicio/Overview, Servicios/Services, Enfoque/Approach, Nosotros/About us, La Huella y Contacto/Contact. No se mantienen desplegables para Servicios ni para Academy: cada elemento visible conduce a una página real. El selector central VIDA Academy / VIDA Consulting es el único acceso entre las dos áreas; no se duplica Academy dentro del menú de Consulting.
+
+El encabezado mantiene el selector centrado y la navegación centrada en una posición consistente entre las seis páginas, con una distribución específica para escritorio, tablet y móvil. El footer se reorganiza en identidad, navegación de Consulting, contacto y redes. Contacto tiene una columna propia con la página, el correo y el teléfono ya publicados en la página de contacto. Los seis iconos sociales permanecen en una sola fila.
