@@ -738,3 +738,26 @@ h1,h2,.page-hero h1,.hero h1{letter-spacing:-.02em!important}
   .home-site .academy-header .main-nav,
   .academy-site .academy-header .main-nav{gap:8px}
 }
+
+
+/* Consulting scroll reveals: restrained, progressive, and motion-preference aware. */
+.consulting-site.consulting-reveal-ready [data-consulting-reveal]{
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  transition:
+    opacity 620ms cubic-bezier(.2,.65,.25,1),
+    transform 620ms cubic-bezier(.2,.65,.25,1);
+  transition-delay:var(--consulting-reveal-delay,0ms);
+}
+.consulting-site.consulting-reveal-ready [data-consulting-reveal].is-revealed{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+@media(prefers-reduced-motion:reduce){
+  .consulting-site.consulting-reveal-ready [data-consulting-reveal],
+  .consulting-site.consulting-reveal-ready [data-consulting-reveal].is-revealed{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
