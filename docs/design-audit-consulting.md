@@ -179,4 +179,4 @@ El problema principal de contraste no es el teal institucional: es el uso decora
 - Confirmar si la biografía de la fundadora debe presentarse en primera persona, tercera persona o con una versión institucional aprobada; este PR conserva la voz institucional.
 - Confirmar el enlace comercial definitivo de Consulting para el CTA, si debe seguir abriendo correo/teléfono o existe un proceso oficial distinto. No se crea un formulario.
 - Revisar los textos finales de servicios y traducciones con el equipo de VIDA antes de que el sitio se use como propuesta comercial definitiva.
-- Facilitar las capturas aprobadas de escritorio y móvil si se desean reutilizar en materiales comerciales. El PR incluirá capturas del preview de esta rama cuando la herramienta de navegador disponible permita capturarlas.
+- Las capturas del preview de escritorio (1366px) y móvil (390px), incluidas las vistas con el menú desplegado, se adjuntan en la descripción del PR. Se tomaron sobre el deployment de preview de esta rama.
