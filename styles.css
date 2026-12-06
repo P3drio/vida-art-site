@@ -761,3 +761,29 @@ h1,h2,.page-hero h1,.hero h1{letter-spacing:-.02em!important}
     transition:none;
   }
 }
+
+
+/* Shared shell refinements */
+.academy-site .academy-header .main-nav{
+  flex-wrap:wrap;
+  gap:clamp(8px,1vw,14px);
+  overflow:visible;
+  white-space:normal;
+}
+.academy-site .academy-header .main-nav>a{font-size:11px}
+.academy-site .academy-header .nav-enroll{color:var(--red);font-weight:700}
+@media(max-width:760px){
+  .academy-site .academy-header .main-nav{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    white-space:nowrap;
+    scrollbar-width:none;
+  }
+  .academy-site .academy-header .main-nav::-webkit-scrollbar{display:none}
+  .academy-site .academy-header .main-nav>a{flex:0 0 auto}
+}
+.academy-footer-main .footer-brand span{
+  color:inherit;
+  font:inherit;
+  letter-spacing:normal;
+}
