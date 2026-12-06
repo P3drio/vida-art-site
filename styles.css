@@ -1016,3 +1016,49 @@ h1,h2,.page-hero h1,.hero h1{letter-spacing:-.02em!important}
   .site-footer .footer-main p,
   .site-footer .footer-main a:not(.btn){font-size:13px}
 }
+
+
+/* Native cross-document transitions: preserve the static multi-page architecture. */
+@view-transition{
+  navigation:auto;
+}
+html{
+  view-transition-name:root;
+}
+#site-header{
+  view-transition-name:vida-header;
+}
+#site-footer{
+  view-transition-name:vida-footer;
+}
+::view-transition-old(root){
+  animation:vida-page-out 160ms cubic-bezier(.4,0,1,1) both;
+}
+::view-transition-new(root){
+  animation:vida-page-in 260ms cubic-bezier(0,0,.2,1) both;
+}
+::view-transition-old(vida-header),
+::view-transition-new(vida-header),
+::view-transition-old(vida-footer),
+::view-transition-new(vida-footer){
+  animation-duration:180ms;
+  animation-timing-function:ease;
+}
+@keyframes vida-page-out{
+  to{opacity:0;transform:translateY(-4px)}
+}
+@keyframes vida-page-in{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(vida-header),
+  ::view-transition-new(vida-header),
+  ::view-transition-old(vida-footer),
+  ::view-transition-new(vida-footer){
+    animation:none!important;
+  }
+}
