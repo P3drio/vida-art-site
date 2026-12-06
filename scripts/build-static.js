@@ -19,57 +19,57 @@ function copyTree(source, target) {
 function localizePartial(html, language, currentPath, alternatePath) {
   let output = html;
 
-  output = output.replace(/<([a-z][a-z0-9-]*)([^>]*)>([^<]*)<\\/\\1>/gi, (full, tag, attrs, inner) => {
-    const es = attrs.match(/\\sdata-text-es="([^"]*)"/);
-    const en = attrs.match(/\\sdata-text-en="([^"]*)"/);
+  output = output.replace(/<([a-z][a-z0-9-]*)([^>]*)>([^<]*)<\/\1>/gi, (full, tag, attrs, inner) => {
+    const es = attrs.match(/\sdata-text-es="([^"]*)"/);
+    const en = attrs.match(/\sdata-text-en="([^"]*)"/);
     if (!es && !en) return full;
     const text = language === "en" ? (en?.[1] || es?.[1] || "") : (es?.[1] || en?.[1] || "");
-    return "<" + tag + attrs.replace(/\\sdata-text-(?:es|en)="[^"]*"/g, "") + ">" + text + "</" + tag + ">";
+    return "<" + tag + attrs.replace(/\sdata-text-(?:es|en)="[^"]*"/g, "") + ">" + text + "</" + tag + ">";
   });
 
   output = output.replace(/<([a-z][a-z0-9-]*)([^>]*)>/gi, (full, tag, attrs) => {
     let next = attrs;
-    const esHref = next.match(/\\sdata-href-es="([^"]*)"/);
-    const enHref = next.match(/\\sdata-href-en="([^"]*)"/);
+    const esHref = next.match(/\sdata-href-es="([^"]*)"/);
+    const enHref = next.match(/\sdata-href-en="([^"]*)"/);
     if (esHref || enHref) {
       const href = language === "en" ? (enHref?.[1] || esHref[1]) : (esHref?.[1] || enHref[1]);
-      if (/\\shref="[^"]*"/.test(next)) next = next.replace(/\\shref="[^"]*"/, ' href="' + href + '"');
+      if (/\shref="[^"]*"/.test(next)) next = next.replace(/\shref="[^"]*"/, ' href="' + href + '"');
       else next += ' href="' + href + '"';
     }
-    next = next.replace(/\\sdata-href-(?:es|en)="[^"]*"/g, "");
+    next = next.replace(/\sdata-href-(?:es|en)="[^"]*"/g, "");
 
-    const esAria = next.match(/\\sdata-aria-es="([^"]*)"/);
-    const enAria = next.match(/\\sdata-aria-en="([^"]*)"/);
+    const esAria = next.match(/\sdata-aria-es="([^"]*)"/);
+    const enAria = next.match(/\sdata-aria-en="([^"]*)"/);
     if (esAria || enAria) {
       const label = language === "en" ? (enAria?.[1] || esAria[1]) : (esAria?.[1] || enAria[1]);
-      if (/\\saria-label="[^"]*"/.test(next)) next = next.replace(/\\saria-label="[^"]*"/, ' aria-label="' + label + '"');
+      if (/\saria-label="[^"]*"/.test(next)) next = next.replace(/\saria-label="[^"]*"/, ' aria-label="' + label + '"');
       else next += ' aria-label="' + label + '"';
     }
-    next = next.replace(/\\sdata-aria-(?:es|en)="[^"]*"/g, "");
+    next = next.replace(/\sdata-aria-(?:es|en)="[^"]*"/g, "");
 
-    const langSwitch = next.match(/\\sdata-language-switch="(es|en)"/);
+    const langSwitch = next.match(/\sdata-language-switch="(es|en)"/);
     if (langSwitch) {
       const selected = langSwitch[1] === language;
       const href = selected ? currentPath : alternatePath;
-      if (/\\shref="[^"]*"/.test(next)) next = next.replace(/\\shref="[^"]*"/, ' href="' + href + '"');
-      if (selected && !/\\saria-current=/.test(next)) next += ' aria-current="page"';
-      if (!selected) next = next.replace(/\\saria-current="page"/, "");
+      if (/\shref="[^"]*"/.test(next)) next = next.replace(/\shref="[^"]*"/, ' href="' + href + '"');
+      if (selected && !/\saria-current=/.test(next)) next += ' aria-current="page"';
+      if (!selected) next = next.replace(/\saria-current="page"/, "");
     }
 
-    const navLink = /\\sdata-nav-link/.test(next);
-    const matchEs = next.match(/\\sdata-match="([^"]*)"/);
-    const matchEn = next.match(/\\sdata-match-en="([^"]*)"/);
+    const navLink = /\sdata-nav-link/.test(next);
+    const matchEs = next.match(/\sdata-match="([^"]*)"/);
+    const matchEn = next.match(/\sdata-match-en="([^"]*)"/);
     if (navLink && (matchEs || matchEn)) {
       const match = language === "en" ? (matchEn?.[1] || matchEs[1]) : (matchEs?.[1] || matchEn[1]);
-      const prefix = /\\sdata-prefix="true"/.test(next);
+      const prefix = /\sdata-prefix="true"/.test(next);
       const active = prefix ? currentPath.startsWith(match) : currentPath === match;
-      next = next.replace(/\\saria-current="page"/g, "");
+      next = next.replace(/\saria-current="page"/g, "");
       if (active) next += ' aria-current="page"';
     }
-    next = next.replace(/\\sdata-language-switch="[^"]*"/g, "")
-      .replace(/\\sdata-nav-link/g, "")
-      .replace(/\\sdata-match(?:-en)?="[^"]*"/g, "")
-      .replace(/\\sdata-prefix="true"/g, "");
+    next = next.replace(/\sdata-language-switch="[^"]*"/g, "")
+      .replace(/\sdata-nav-link/g, "")
+      .replace(/\sdata-match(?:-en)?="[^"]*"/g, "")
+      .replace(/\sdata-prefix="true"/g, "");
     return "<" + tag + next + ">";
   });
   return output;
@@ -107,22 +107,22 @@ for (const file of findHtml(OUT)) {
 
   const relative = path.relative(OUT, file).split(path.sep).join("/");
   const language = relative.startsWith("en/") ? "en" : "es";
-  const consulting = /^(en\\/)?consulting\\//.test(relative);
+  const consulting = /^(en\/)?consulting\//.test(relative);
   const area = consulting ? "consulting" : "academy";
-  let route = "/" + relative.replace(/index\\.html$/, "");
+  let route = "/" + relative.replace(/index\.html$/, "");
   if (!route.endsWith("/")) route += "/";
   const pair = pairs.find(([es, en]) => (language === "en" ? en : es) === route);
   const alternate = pair ? (language === "en" ? pair[0] : pair[1]) : (language === "en" ? "/" : "/en/");
 
   const header = localizePartial(fs.readFileSync(path.join(ROOT, "partials", area, "header.html"), "utf8"), language, route, alternate);
   const footer = localizePartial(fs.readFileSync(path.join(ROOT, "partials", area, "footer.html"), "utf8"), language, route, alternate);
-  html = html.replace(/<div id="site-header"><\\/div>/, header);
-  html = html.replace(/<div id="site-footer"><\\/div>/, footer);
-  html = html.replace(/\\s*<script src="\\/assets\\/site-shell\\.js" defer><\\/script>/g, "");
+  html = html.replace(/<div id="site-header"><\/div>/, header);
+  html = html.replace(/<div id="site-footer"><\/div>/, footer);
+  html = html.replace(/\s*<script src="\/assets\/site-shell\.js" defer><\/script>/g, "");
   html = html.replace(/<body([^>]*)>/, (full, attrs) => {
     const className = consulting ? "consulting-site" : "academy-site";
-    if (/\\sclass="[^"]*"/.test(attrs)) {
-      attrs = attrs.replace(/\\sclass="([^"]*)"/, (match, classes) => ' class="' + (classes.split(/\\s+/).includes(className) ? classes : classes + " " + className) + '"');
+    if (/\sclass="[^"]*"/.test(attrs)) {
+      attrs = attrs.replace(/\sclass="([^"]*)"/, (match, classes) => ' class="' + (classes.split(/\s+/).includes(className) ? classes : classes + " " + className) + '"');
     } else attrs += ' class="' + className + '"';
     return "<body" + attrs + ">";
   });
