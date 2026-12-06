@@ -5,43 +5,8 @@
   const language = (document.documentElement.lang || "es").toLowerCase().startsWith("en") ? "en" : "es";
   const consulting = body.classList.contains("consulting-site");
   const emailAddress = "vidaartacademy@gmail.com";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Reveal content and draw section rules only as they enter the viewport.
-  const main = document.querySelector("main");
-  if (main && "IntersectionObserver" in window && !reducedMotion) {
-    const sections = Array.from(main.querySelectorAll(":scope > section"));
-    const targets = new Set(main.querySelectorAll(
-      ".page-hero > div:not(.dancer), .split-copy > div, .section-heading, " +
-      ".service-card, .tile, .feature-row > div, .cta-panel > *, .page-section > *"
-    ));
-
-    sections.forEach((section) => {
-      section.classList.add("vida-scroll-line");
-    });
-
-    targets.forEach((element, index) => {
-      if (element.closest(".dancer")) return;
-      element.setAttribute("data-vida-reveal", "");
-      element.style.setProperty("--vida-reveal-delay", (Math.min(index % 4, 3) * 55) + "ms");
-    });
-
-    body.classList.add("vida-motion-ready");
-    const observer = new IntersectionObserver((entries, activeObserver) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-vida-visible");
-        activeObserver.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -7% 0px", threshold: 0.12 });
-
-    sections.forEach((section) => observer.observe(section));
-    targets.forEach((element) => observer.observe(element));
-  } else if (main) {
-    main.querySelectorAll(":scope > section").forEach((section) => {
-      section.classList.add("vida-scroll-line", "is-vida-visible");
-    });
-  }
+  // Scroll reveals live in /assets/reveal.js (shared by every page).
 
   // Lightweight FAQ assistant. It does not claim to be a generative AI service.
   const launcher = document.createElement("button");

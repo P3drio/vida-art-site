@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><link rel="preload" href="/assets/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store · VIDA Art Academy</title>
+  <meta name="description" content="Browse official VIDA Art Academy uniforms and dancewear.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/brand/logo/vida-icon-512.png">
+</head>
+<body class="academy-site">
+  <div id="site-header"></div>
+  <main class="store-page" id="all-products">
+    <aside class="store-sidebar" aria-label="Store categories">
+      <a class="store-all-link" href="#all-products">All Products</a>
+      <a class="store-category-link" href="#uniforms">Uniforms</a>
+    </aside>
+    <section class="store-collection" id="uniforms" aria-labelledby="store-title">
+      <header class="store-collection-head">
+        <h1 id="store-title">All Products</h1>
+        <label class="store-sort">
+          <span class="sr-only">Sort products</span>
+          <select id="store-sort" aria-label="Sort products">
+            <option value="popular">Most popular</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+          </select>
+        </label>
+      </header>
+      <div class="store-products" id="store-products">
+        <article class="store-product" data-price="21">
+          <div class="store-product-image">
+            <img decoding="async" fetchpriority="high" src="/assets/img/leotardo-nino.jpg" alt="Leotard (child)" width="300" height="600">
+          </div>
+          <h2>Leotards (child)</h2>
+          <p class="store-price">$21.00 USD</p>
+          <a class="store-more-options" aria-label="Order Leotards (child) on WhatsApp (opens in a new tab)" href="https://wa.me/17867680422?text=Hi%20VIDA%2C%20I%20would%20like%20to%20order%3A%20Leotard%20%28child%29.%20Which%20sizes%20do%20you%20have%3F" target="_blank" rel="noopener">More options</a>
+        </article>
+        <article class="store-product" data-price="23">
+          <div class="store-product-image">
+            <img decoding="async" loading="lazy" src="/assets/img/leotardo-adulto.jpg" alt="Leotard (adult)" width="300" height="600">
+          </div>
+          <h2>Leotards (adult)</h2>
+          <p class="store-price">$23.00 USD</p>
+          <a class="store-more-options" aria-label="Order Leotards (adult) on WhatsApp (opens in a new tab)" href="https://wa.me/17867680422?text=Hi%20VIDA%2C%20I%20would%20like%20to%20order%3A%20Leotard%20%28adult%29.%20Which%20sizes%20do%20you%20have%3F" target="_blank" rel="noopener">More options</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/site-shell.js" defer></script>
+  <script src="/assets/store.js" defer></script>
+</body>
+</html>

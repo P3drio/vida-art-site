@@ -4,7 +4,8 @@ Bilingual (ES/EN) website for VIDA Art, built and run by the jarvis-agency offic
 
 - Plan, issues, gates, SOPs: `P3drio/jarvis-agency` (`docs/kb/artifact-vida-plan.md`, skill `deploy-vida`)
 - Design system: https://claude.ai/artifact/MJcFN4wM6icL8Q9UhE6Xds (source of truth for tokens)
-- Hosting: Vercel, production at https://vida-art-site.vercel.app (deploys from `main`; every PR gets a preview). Plain static HTML + `styles.css`, no build step.
-- Pages: `/` (ES), `/en/`, `/inscripcion/`, `/en/enrollment/`. Photos in `assets/img/` (EXIF stripped), logo in `brand/logo/`.
+- Hosting: Vercel, production at https://vida-art-site.vercel.app (deploys from `main`; every PR gets a preview). Static HTML + `styles.css`; `node scripts/build-static.js` renders the shared header/footer from `partials/` into `dist/` (Vercel runs it).
+- Pages: English at `/` (`/enrollment/`, `/academy/programs/`…), Spanish under `/es/` (`/es/inscripcion/`, `/es/academy/programas/`…). Photos in `assets/img/` (EXIF stripped), logos in `brand/logo/` (Academy and Consulting wordmarks), fonts self-hosted in `assets/fonts/` (OFL).
+- Local preview: `node scripts/build-static.js && python3 -m http.server -d dist`.
 
 No personal data and no secret values in this repo. Env var names go in `.env.example`.
