@@ -64,7 +64,7 @@
 
   function markCurrentNavigation(root) {
     root.querySelectorAll("[data-nav-link]").forEach((link) => {
-      const match = link.getAttribute("data-match");
+      const match = link.getAttribute(language === "en" ? "data-match-en" : "data-match") || link.getAttribute("data-match");
       const prefix = link.hasAttribute("data-prefix");
       const active = prefix ? currentPath.startsWith(match) : currentPath === match;
       if (active) link.setAttribute("aria-current", "page");
