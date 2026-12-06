@@ -70,13 +70,13 @@
       '<div class="vida-chat-quick"></div>' +
       '<button type="button" class="vida-chat-leave">' + (language === "en" ? "Leave a message" : "Dejar un recado") + '</button>' +
       '<form class="vida-chat-form" hidden>' +
-        '<label>' + (language === "en" ? "Your name" : "Tu nombre") + '<input name="name" autocomplete="name" required maxlength="100"></label>' +
+        '<label>' + (language === "en" ? "Parent/guardian or school representative" : "Nombre del padre, madre, tutor o representante escolar") + '<input name="name" autocomplete="name" required maxlength="100"></label>' +
         '<label>' + (language === "en" ? "Email or phone" : "Correo o teléfono") + '<input name="contact" autocomplete="email" required maxlength="160"></label>' +
         '<label>' + (language === "en" ? "How can we help?" : "¿En qué podemos ayudarte?") + '<textarea name="message" rows="3" required maxlength="1600"></textarea></label>' +
         '<button type="submit" class="vida-chat-send">' + (language === "en" ? "Prepare message" : "Preparar mensaje") + '</button>' +
         '<p class="vida-chat-note">' + (language === "en" ? "Your email app will open so you can review and send the message." : "Se abrirá tu aplicación de correo para que revises y envíes el mensaje.") + '</p>' +
       '</form>' +
-      '<p class="vida-chat-foot">' + (language === "en" ? "For personal information, use the contact form or email." : "Para información personal, utiliza el formulario de contacto o el correo.") + '</p>' +
+      '<p class="vida-chat-foot">' + (language === "en" ? "Please do not include sensitive information about children." : "No incluyas información sensible de menores en el mensaje.") + '</p>' +
     '</div>';
 
   document.body.append(launcher, panel);
