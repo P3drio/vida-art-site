@@ -979,3 +979,40 @@ h1,h2,.page-hero h1,.hero h1{letter-spacing:-.02em!important}
 @media(prefers-reduced-motion:reduce){
   .store-product-image img{transition:none}
 }
+
+
+/* Refined shared typography for the VIDA navigation and footer. */
+.academy-site .academy-header .main-nav>a,
+.consulting-site .consulting-header .main-nav>a{
+  font-size:clamp(12.5px,.98vw,14px);
+  font-weight:600;
+  line-height:1.35;
+  letter-spacing:.005em;
+}
+.academy-site .academy-header .main-nav{gap:clamp(10px,1.15vw,17px)}
+.consulting-site .consulting-header .main-nav{gap:clamp(12px,1.65vw,23px)}
+.academy-site .academy-header .main-nav>a[aria-current="page"],
+.consulting-site .consulting-header .main-nav>a[aria-current="page"]{text-underline-offset:7px}
+.site-footer .footer-main,
+.site-footer .footer-main p,
+.site-footer .footer-main a,
+.site-footer .footer-main h3,
+.site-footer .footer-bottom,
+.site-footer .footer-bottom *{
+  letter-spacing:normal!important;
+  word-spacing:normal!important;
+  font-kerning:normal;
+  font-feature-settings:normal;
+  text-rendering:optimizeLegibility;
+}
+.site-footer .footer-main p,
+.site-footer .footer-main a:not(.btn){font-size:14px;line-height:1.65}
+.site-footer .footer-main h3{font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.09em!important}
+.site-footer .footer-main .small-note{display:none!important}
+.site-footer .footer-bottom{font-size:11px;line-height:1.5}
+@media(max-width:760px){
+  .academy-site .academy-header .main-nav>a,
+  .consulting-site .consulting-header .main-nav>a{font-size:12px}
+  .site-footer .footer-main p,
+  .site-footer .footer-main a:not(.btn){font-size:13px}
+}
