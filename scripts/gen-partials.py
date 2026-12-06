@@ -172,7 +172,6 @@ def footer(area):
 <h2 class="footer-heading">{t("Contacto", "Contact")}</h2>
 <a href="mailto:vidaartacademy@gmail.com">vidaartacademy@gmail.com</a>
 <a class="tel" href="tel:+17867680422">+1&nbsp;(786)&nbsp;768-0422</a>
-<div class="ft-social"><p class="footer-heading">{t("Síguenos", "Follow VIDA")}</p>{SOCIAL}</div>
 </div>
 </div>
 <div class="footer-bottom">
@@ -180,6 +179,7 @@ def footer(area):
 <span>{t("Arte con propósito. Cultura con raíces.", "Art with purpose. Culture with roots.")}</span>
 <span class="footer-lang"><a data-language-switch="en" href="/" lang="en">English</a><a data-language-switch="es" href="/es/" lang="es">Español</a></span>
 </div>
+<nav class="ft-social" data-aria-es="Síguenos" data-aria-en="Follow VIDA">{SOCIAL}</nav>
 </footer>
 """
 

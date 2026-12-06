@@ -559,8 +559,8 @@ main.store-page>section{padding:0}
 .consulting-site .footer-heading{color:var(--highlight-soft)}
 .footer-col>a{font-size:var(--fs-16);opacity:.88;transition:opacity var(--dur-1) linear,color var(--dur-1) linear}
 .footer-col>a:hover{opacity:1;color:var(--white)}
-.ft-social{margin-top:var(--space-5)}
-.ft-social ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.ft-social{display:flex;justify-content:center;margin-top:var(--space-6)}
+.ft-social ul{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(8px,2.4vw,14px);list-style:none}
 .soc{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:transform var(--dur-2) var(--ease-out),box-shadow var(--dur-2) var(--ease-out)}
 .soc svg{width:20px;height:20px;fill:var(--white)}
 .soc:hover{transform:translateY(-3px);box-shadow:0 10px 20px -8px rgb(0 0 0 / .6)}
@@ -909,6 +909,7 @@ main.store-page>section{padding:0}
   .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-contact{grid-column:1/-1}
   .footer-bottom{flex-direction:column;align-items:flex-start}
+  .site-footer{padding-bottom:calc(var(--space-6) + 64px)}
   .vida-chat-launcher{right:16px;bottom:16px;min-height:48px;padding:0 16px}
   .vida-chat-panel{right:16px;bottom:76px;width:calc(100vw - 32px);max-height:calc(100dvh - 100px)}
 }
