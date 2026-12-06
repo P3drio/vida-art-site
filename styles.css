@@ -1502,3 +1502,33 @@ html{
 @media(prefers-reduced-motion:reduce){
   .vida-chat-launcher{transition:none}
 }
+
+
+/* Consulting header uses the standalone VIDA mark, without the Academy wordmark. */
+.consulting-site .consulting-header .brand-logo{
+  width:58px;
+  height:58px;
+  flex:0 0 58px;
+  overflow:hidden;
+}
+.consulting-site .consulting-header .brand-logo img{
+  width:58px;
+  height:58px;
+  max-width:58px;
+  max-height:58px;
+  object-fit:contain;
+  filter:brightness(0) saturate(100%);
+}
+@media(max-width:760px){
+  .consulting-site .consulting-header .brand-logo{
+    width:44px;
+    height:44px;
+    flex-basis:44px;
+  }
+  .consulting-site .consulting-header .brand-logo img{
+    width:44px;
+    height:44px;
+    max-width:44px;
+    max-height:44px;
+  }
+}
