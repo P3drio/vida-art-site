@@ -91,4 +91,39 @@
     loadPartial("site-header", "header"),
     loadPartial("site-footer", "footer")
   ]);
+
+  // Warm same-origin document navigations before the visitor clicks.
+  const prefetched = new Set();
+  const canPrefetch = !navigator.connection?.saveData &&
+    !["slow-2g", "2g"].includes(navigator.connection?.effectiveType);
+
+  function prefetchPage(anchor) {
+    if (!canPrefetch || !(anchor instanceof HTMLAnchorElement)) return;
+    if (anchor.target && anchor.target !== "_self") return;
+    if (anchor.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(anchor.href, window.location.href); } catch { return; }
+    if (url.origin !== window.location.origin) return;
+    if (!/^https?:$/.test(url.protocol)) return;
+    if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+    if (url.hash && url.pathname === window.location.pathname && url.search === window.location.search) return;
+    if (prefetched.has(url.href)) return;
+    prefetched.add(url.href);
+    const hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.as = "document";
+    hint.href = url.href;
+    hint.fetchPriority = "low";
+    document.head.appendChild(hint);
+  }
+
+  document.addEventListener("pointerover", (event) => {
+    const anchor = event.target.closest?.("a[href]");
+    if (anchor) prefetchPage(anchor);
+  }, { passive: true });
+  document.addEventListener("focusin", (event) => {
+    const anchor = event.target.closest?.("a[href]");
+    if (anchor) prefetchPage(anchor);
+  });
+
 })();
