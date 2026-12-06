@@ -1,5 +1,87 @@
 {
   "buildCommand": "node scripts/build-static.js",
   "outputDirectory": "dist",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/inscripcion",
+      "destination": "/es/inscripcion/",
+      "permanent": true
+    },
+    {
+      "source": "/inscripcion/",
+      "destination": "/es/inscripcion/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/programas",
+      "destination": "/es/academy/programas/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/programas/",
+      "destination": "/es/academy/programas/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/campus",
+      "destination": "/es/academy/campus/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/campus/",
+      "destination": "/es/academy/campus/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/campus/:slug",
+      "destination": "/es/academy/campus/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/campus/:slug/",
+      "destination": "/es/academy/campus/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/eventos",
+      "destination": "/es/academy/eventos/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/eventos/",
+      "destination": "/es/academy/eventos/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/tienda",
+      "destination": "/es/academy/tienda/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/tienda/",
+      "destination": "/es/academy/tienda/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/arte-y-aprendizaje",
+      "destination": "/es/blog/arte-y-aprendizaje/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/arte-y-aprendizaje/",
+      "destination": "/es/blog/arte-y-aprendizaje/",
+      "permanent": true
+    }
+  ]
 }

@@ -2,9 +2,10 @@
 
 Production: https://vida-art-site.vercel.app (Vercel, deploys from `main`). The WordPress.com previews are dropped (Pedro, 2026-12-05).
 
-## Live sections (ES `/`, EN `/en/`)
-Transparent sticky header with centered menu and ES|EN toggle · hero with a dancing flamenco silhouette · red/gold wave band · class photo grid (Danza 9, Música 6, all 4:3) · campus chooser linking to Studio Pro · events for institutions (email + WhatsApp) · VIDA Art Consulting + founder section · La Huella de España · ¿Por qué VIDA? · Tienda (leotards $21 / $23, order by WhatsApp) · contact · dark footer with official social logos.
-Enrollment: `/inscripcion/`, `/en/enrollment/` (4 steps, link out to Studio Pro, no forms).
+## Structure (2026-12-06)
+English is the primary language at `/`; Spanish lives under `/es/`. Old `/en/*` URLs and Spanish-only slugs (`/inscripcion/`, `/academy/programas/`…) redirect permanently (`vercel.json`).
+Every page: utility bar (VIDA Art Academy | VIDA Art Consulting, phone, EN|ES), sticky header with the brand's own logo (VIDA ART ACADEMY or VIDA ART CONSULTING), 6-link menu + one CTA, mobile menu button, skip link, full-bleed bands, shared footer.
+Enrollment: `/enrollment/`, `/es/inscripcion/` (4 steps, link out to Studio Pro, no forms).
 
 ## Open items for Pedro / VIDA
 - Image consent for photos of minors (ship gate).

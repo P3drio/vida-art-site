@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><link rel="preload" href="/assets/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda · VIDA Art Academy</title>
+  <meta name="description" content="Explora los uniformes oficiales de VIDA Art Academy.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/brand/logo/vida-icon-512.png">
+</head>
+<body class="academy-site">
+  <div id="site-header"></div>
+  <main class="store-page" id="todos-los-productos">
+    <aside class="store-sidebar" aria-label="Categorías de la tienda">
+      <a class="store-all-link" href="#todos-los-productos">Todos los productos</a>
+      <a class="store-category-link" href="#uniformes">Uniformes</a>
+    </aside>
+    <section class="store-collection" id="uniformes" aria-labelledby="store-title">
+      <header class="store-collection-head">
+        <h1 id="store-title">Todos los productos</h1>
+        <label class="store-sort">
+          <span class="sr-only">Ordenar productos</span>
+          <select id="store-sort" aria-label="Ordenar productos">
+            <option value="popular">Más populares</option>
+            <option value="price-low">Precio: menor a mayor</option>
+            <option value="price-high">Precio: mayor a menor</option>
+          </select>
+        </label>
+      </header>
+      <div class="store-products" id="store-products">
+        <article class="store-product" data-price="21">
+          <div class="store-product-image">
+            <img decoding="async" fetchpriority="high" src="/assets/img/leotardo-nino.jpg" alt="Leotardo infantil" width="300" height="600">
+          </div>
+          <h2>Leotardo (niño)</h2>
+          <p class="store-price">$21.00 USD</p>
+          <a class="store-more-options" aria-label="Pedir Leotardo (niño) por WhatsApp (abre en otra pestaña)" href="https://wa.me/17867680422?text=Hola%20VIDA%2C%20quiero%20pedir%3A%20Leotardo%20%28ni%C3%B1o%29.%20%C2%BFQu%C3%A9%20tallas%20tienen%3F" target="_blank" rel="noopener">Más opciones</a>
+        </article>
+        <article class="store-product" data-price="23">
+          <div class="store-product-image">
+            <img decoding="async" loading="lazy" src="/assets/img/leotardo-adulto.jpg" alt="Leotardo adulto" width="300" height="600">
+          </div>
+          <h2>Leotardo (adulto)</h2>
+          <p class="store-price">$23.00 USD</p>
+          <a class="store-more-options" aria-label="Pedir Leotardo (adulto) por WhatsApp (abre en otra pestaña)" href="https://wa.me/17867680422?text=Hola%20VIDA%2C%20quiero%20pedir%3A%20Leotardo%20%28adulto%29.%20%C2%BFQu%C3%A9%20tallas%20tienen%3F" target="_blank" rel="noopener">Más opciones</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/site-shell.js" defer></script>
+  <script src="/assets/store.js" defer></script>
+</body>
+</html>
