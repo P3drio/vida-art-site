@@ -8,7 +8,7 @@ const SKIP = new Set([".git", ".vercel", "node_modules", "dist"]);
 function copyTree(source, target) {
   fs.mkdirSync(target, { recursive: true });
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
-    if (SKIP.has(entry.name)) continue;
+      if (SKIP.has(entry.name) || entry.name.startsWith(".")) continue;
     const from = path.join(source, entry.name);
     const to = path.join(target, entry.name);
     if (entry.isDirectory()) copyTree(from, to);
