@@ -1,6 +1,6 @@
 # VIDA site status (2026-12-05)
 
-Production: https://vida-art-site.vercel.app (Vercel, deploys from `main`). The WordPress.com previews are dropped (Pedro, 2026-12-05).
+Production: https://vida-art-site.vercel.app (Vercel, deploys from `main`). Stack: static HTML + `scripts/build-static.js` (ADR 0021 in jarvis-agency).
 
 ## Structure (2026-12-06)
 English is the primary language at `/`; Spanish lives under `/es/`. Old `/en/*` URLs and Spanish-only slugs (`/inscripcion/`, `/academy/programas/`…) redirect permanently (`vercel.json`).
