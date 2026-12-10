@@ -126,7 +126,7 @@ def header(area):
     )
     cta_es, cta_en, cta_tes, cta_ten = a["cta"]
     return f"""<a class="skip-link" href="#main">{t("Saltar al contenido", "Skip to content")}</a>
-<div class="utility-bar {area}-utility">
+<nav class="utility-bar {area}-utility" data-aria-es="Áreas de VIDA, teléfono e idioma" data-aria-en="VIDA areas, phone and language">
 <div class="utility-inner">
 <div class="identity-switch" role="group" data-aria-es="Elige un área de VIDA" data-aria-en="Choose a VIDA area">
 {switch[0]}
@@ -139,7 +139,7 @@ def header(area):
 </div>
 </div>
 </div>
-</div>
+</nav>
 <header class="header {area}-header" data-site-header>
 <div class="header-inner">
 {link(a["home"][0], a["home"][1], a["brand"], cls="brand-logo brand-" + area)}

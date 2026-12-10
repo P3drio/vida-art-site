@@ -4,6 +4,39 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vidaartconsulting.com"
+        }
+      ],
+      "destination": "/consulting/",
+      "permanent": false
+    },
+    {
+      "source": "/es",
+      "has": [
+        {
+          "type": "host",
+          "value": "vidaartconsulting.com"
+        }
+      ],
+      "destination": "/es/consulting/",
+      "permanent": false
+    },
+    {
+      "source": "/es/",
+      "has": [
+        {
+          "type": "host",
+          "value": "vidaartconsulting.com"
+        }
+      ],
+      "destination": "/es/consulting/",
+      "permanent": false
+    },
+    {
       "source": "/en",
       "destination": "/",
       "permanent": true
@@ -82,6 +115,51 @@
       "source": "/blog/arte-y-aprendizaje/",
       "destination": "/es/blog/arte-y-aprendizaje/",
       "permanent": true
+    },
+    {
+      "source": "/home-1",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/classes-%2Fprograms",
+      "destination": "/academy/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/classes-/programs",
+      "destination": "/academy/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/classes-programs",
+      "destination": "/academy/programs/",
+      "statusCode": 301
+    },
+    {
+      "source": "/registration",
+      "destination": "/enrollment/",
+      "statusCode": 301
+    },
+    {
+      "source": "/support",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/events",
+      "destination": "/academy/events/",
+      "statusCode": 301
+    },
+    {
+      "source": "/m/:path*",
+      "destination": "/enrollment/",
+      "statusCode": 301
     }
   ]
 }

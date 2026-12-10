@@ -50,5 +50,11 @@ for (const p of ["consulting", "es/consulting"]) {
     assert.ok(!/class="founder"|Adriana Vega/.test(read(p)), "founder bio on overview");
   });
 }
+check("vercel.json sends vidaartconsulting.com root to Consulting", () => {
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  const hit = (src) => cfg.redirects.find((r) => r.source === src && (r.has || []).some((h) => h.type === "host" && h.value === "vidaartconsulting.com"));
+  assert.equal(hit("/")?.destination, "/consulting/");
+  assert.equal(hit("/es/")?.destination, "/es/consulting/");
+});
 console.log(failures ? failures + " failing" : "all passing");
 process.exit(failures ? 1 : 0);
