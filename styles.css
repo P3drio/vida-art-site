@@ -361,6 +361,7 @@ main>section{position:relative;padding-block:var(--band-y)}
 .lg-dancer,.lg-notes,.lg-swirl,.lg-staff,.lg-dot,.vl-body{transform-box:fill-box}
 .lg-dancer{transform-origin:45% 100%;pointer-events:none}
 .lg-ghost{opacity:.16;pointer-events:none}
+.lg-sprite{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform}
 .live-logo{position:relative;z-index:1}
 .lg-swirl{transform-origin:50% 50%}
 .lg-notes{transform-origin:50% 100%}

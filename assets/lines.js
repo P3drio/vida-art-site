@@ -184,6 +184,97 @@
     cleanups.push(() => { window.removeEventListener("resize", onResize); clearTimeout(timer); if (anim) anim.cancel(); });
   }
 
+  // ---------- 1a'. The animated dancer (Academy header) ----------
+  // The same logo silhouette, filmed dancing slowly (3 clips of 8 s, each ending on the logo pose, plus the
+  // first one played backwards: about 32 s). Frames live in one WebP sprite sheet drawn on a canvas, so the
+  // pause button and reduced motion apply. She glides out along the bar while she dances and comes home;
+  // the logo keeps a faint imprint of her. If the sheet can't load, the vector tour above runs instead.
+  const SPRITE = { fps: 8, frames: 252, cols: 49, w: 82, h: 96, y0: 5, fh: 90, foot: 0.515, logoFoot: 0.2 };
+  const GLIDE = [[0, 0], [3, 0], [9, 0.5], [12, 0.56], [16, 0.86], [23.5, 0.9], [29, 0], [31.5, 0]];
+  function spriteTour(box, svg, url, fallback) {
+    const dancer = svg.querySelector(".lg-dancer");
+    const conn = navigator.connection;
+    if (!dancer || !box.animate || (conn && conn.saveData)) return fallback();
+    const img = new Image();
+    img.decoding = "async";
+    img.onerror = fallback;
+    img.onload = () => {
+      if (!box.isConnected) return;
+      const ghost = dancer.cloneNode(true);
+      ghost.setAttribute("class", "lg-ghost");
+      dancer.before(ghost);
+      dancer.style.visibility = "hidden";
+      dancer.style.animation = "none";
+      const cv = document.createElement("canvas");
+      cv.className = "lg-sprite";
+      cv.setAttribute("aria-hidden", "true");
+      box.append(cv);
+      const ctx = cv.getContext("2d");
+      const dur = (SPRITE.frames / SPRITE.fps) * 1000;
+      const smoother = (u) => u * u * u * (u * (u * 6 - 15) + 10);
+      let anim = null, raf = 0, idle = 0, cw = 0, ch = 0;
+      const build = () => {
+        const keep = anim ? anim.currentTime : 0;
+        if (anim) anim.cancel();
+        const b = box.getBoundingClientRect(), d = ghost.getBoundingClientRect();
+        if (!d.height) return;
+        const s = d.height / SPRITE.fh; // sprite px -> screen px
+        cw = SPRITE.w * s; ch = SPRITE.h * s;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+        cv.style.width = cw + "px"; cv.style.height = ch + "px";
+        // standing foot on the logo dancer's foot, same height and baseline
+        cv.style.left = (d.left - b.left + SPRITE.logoFoot * d.width - SPRITE.foot * cw) + "px";
+        cv.style.top = (d.bottom - b.top - (SPRITE.y0 + SPRITE.fh) * s) + "px";
+        const visible = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
+        const goal = [...document.querySelectorAll(".header .main-nav a, .header .nav-toggle")].find(visible);
+        const space = goal ? Math.max(0, goal.getBoundingClientRect().left - 18 - d.right - cw * 0.2) : 0;
+        const frames = [];
+        for (let f = 0; f <= (dur / 1000) * 20; f++) {
+          const t = Math.min(dur / 1000, f / 20);
+          let i = GLIDE.findIndex((p) => p[0] >= t);
+          if (i <= 0) i = 1;
+          const [ta, xa] = GLIDE[i - 1], [tb, xb] = GLIDE[i];
+          const x = (xa + (xb - xa) * smoother(Math.min(1, (t - ta) / (tb - ta || 1)))) * space;
+          frames.push({ transform: `translateX(${x.toFixed(1)}px)` });
+        }
+        anim = cv.animate(frames, { duration: dur, iterations: Infinity });
+        anim.currentTime = keep || 0;
+        if (window.__vidaPaused) anim.pause();
+      };
+      const cell = (i) => [(i % SPRITE.cols) * SPRITE.w, Math.floor(i / SPRITE.cols) * SPRITE.h];
+      const draw = () => {
+        raf = 0;
+        if (!anim || !cv.isConnected) return;
+        const f = (((anim.currentTime || 0) % dur) / 1000) * SPRITE.fps;
+        const i = Math.floor(f) % SPRITE.frames, j = (i + 1) % SPRITE.frames, mix = f - Math.floor(f);
+        ctx.setTransform(cv.width / SPRITE.w, 0, 0, cv.height / SPRITE.h, 0, 0);
+        ctx.clearRect(0, 0, SPRITE.w, SPRITE.h);
+        // 8 frames a second, cross-faded: slow moves stay smooth without a heavy sheet.
+        ctx.globalAlpha = 1;
+        ctx.drawImage(img, ...cell(i), SPRITE.w, SPRITE.h, 0, 0, SPRITE.w, SPRITE.h);
+        if (mix > 0.02) {
+          ctx.globalAlpha = mix;
+          ctx.drawImage(img, ...cell(j), SPRITE.w, SPRITE.h, 0, 0, SPRITE.w, SPRITE.h);
+        }
+        if (anim.playState === "paused") idle = setTimeout(() => { raf = requestAnimationFrame(draw); }, 400);
+        else raf = requestAnimationFrame(draw);
+      };
+      build();
+      draw();
+      let timer = 0;
+      const onResize = () => { clearTimeout(timer); timer = setTimeout(build, 200); };
+      window.addEventListener("resize", onResize);
+      cleanups.push(() => {
+        window.removeEventListener("resize", onResize);
+        clearTimeout(timer); clearTimeout(idle); cancelAnimationFrame(raf);
+        if (anim) anim.cancel();
+        cv.remove();
+      });
+    };
+    img.src = url;
+  }
+
   // ---------- 1b. The live logo: Academy performs, Consulting stays still in darker ink ----------
   const logoImg = document.querySelector(".header .brand-logo img");
   if (logoImg) {
@@ -204,7 +295,10 @@
       sr.className = "sr-only";
       sr.textContent = logoImg.getAttribute("alt") || "VIDA Art";
       box.after(sr);
-      if (!consulting && !calm) tour(box, svg, hash % 3 === 1 ? FLAMENCO : BALLET);
+      if (!consulting && !calm) {
+        const steps = hash % 3 === 1 ? FLAMENCO : BALLET;
+        spriteTour(box, svg, logoImg.getAttribute("src").replace(/vida-logo-[a-z-]+\.webp$/, "vida-dancer-sprite.webp"), () => tour(box, svg, steps));
+      }
       if (window.__vidaPaused) requestAnimationFrame(() => document.getAnimations && document.getAnimations().forEach((a) => a.effect && a.effect.getTiming().iterations === Infinity && a.pause()));
     };
     if (cache[kind]) place(cache[kind]);
