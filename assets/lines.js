@@ -200,10 +200,30 @@
     img.onerror = fallback;
     img.onload = () => {
       if (!box.isConnected) return;
-      const ghost = dancer.cloneNode(true);
-      ghost.setAttribute("class", "lg-ghost");
-      dancer.before(ghost);
+      // No imprint while she is away: hide the vector dancer and mask the thin outline of her that the
+      // traced staff artwork carries (a stroke of her shape, cut out of the staff group).
+      const ghost = dancer;
       dancer.style.visibility = "hidden";
+      const staff = svg.querySelector(".lg-staff");
+      if (staff) {
+        const NS = "http://www.w3.org/2000/svg";
+        const mask = document.createElementNS(NS, "mask");
+        mask.id = "vida-staff-cut";
+        mask.setAttribute("maskUnits", "userSpaceOnUse");
+        mask.setAttribute("x", "-10000"); mask.setAttribute("y", "-10000");
+        mask.setAttribute("width", "30000"); mask.setAttribute("height", "30000");
+        const bg = document.createElementNS(NS, "rect");
+        bg.setAttribute("x", "-10000"); bg.setAttribute("y", "-10000");
+        bg.setAttribute("width", "30000"); bg.setAttribute("height", "30000");
+        bg.setAttribute("fill", "#fff");
+        const cut = document.createElementNS(NS, "g");
+        cut.setAttribute("fill", "none"); cut.setAttribute("stroke", "#000"); cut.setAttribute("stroke-width", "26");
+        cut.setAttribute("stroke-linejoin", "round");
+        dancer.querySelectorAll("path").forEach((pth) => { const c = document.createElementNS(NS, "path"); c.setAttribute("d", pth.getAttribute("d")); cut.append(c); });
+        mask.append(bg, cut);
+        staff.before(mask);
+        staff.setAttribute("mask", "url(#vida-staff-cut)");
+      }
       dancer.style.animation = "none";
       const cv = document.createElement("canvas");
       cv.className = "lg-sprite";
