@@ -1,0 +1,14 @@
+# URLs of the current GoDaddy Website Builder site (vidaartacademy.com), read from its menu on 2026-12-07.
+# One path per line. scripts/check-redirects.js checks that each one 301s to a page that exists.
+/home-1
+/about-us
+/classes-%2Fprograms
+/classes-/programs
+/classes-programs
+/registration
+/support
+/events
+/m/account
+/m/create-account
+/m/orders
+/store
