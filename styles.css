@@ -359,7 +359,9 @@ main>section{position:relative;padding-block:var(--band-y)}
 .live-logo.is-consulting .c-rd{fill:#4A1420}.live-logo.is-consulting .c-r{fill:#6B1E2A}
 .lg-subtext{font:600 40px/1 var(--font-body);letter-spacing:.32em}
 .lg-dancer,.lg-notes,.lg-swirl,.lg-staff,.lg-dot,.vl-body{transform-box:fill-box}
-.lg-dancer{transform-origin:45% 100%}
+.lg-dancer{transform-origin:45% 100%;pointer-events:none}
+.lg-ghost{opacity:.16;pointer-events:none}
+.live-logo{position:relative;z-index:1}
 .lg-swirl{transform-origin:50% 50%}
 .lg-notes{transform-origin:50% 100%}
 .vl-body{transform-origin:50% 100%}
@@ -485,6 +487,13 @@ main:has(>.vida-ribbon){position:relative}
   16%,32%,48%,64%,80%{transform:rotate(3deg) translateY(-1%)}
 }
 .consulting-site .dancer{display:none}
+/* The page figure lives inside the hero photo's glass orb (same box as the ::after orb). */
+.academy-site :is(.hero-photo,.page-hero-image)>.dancer.in-orb{left:-44px;top:14%;right:auto;bottom:auto;z-index:3;width:clamp(92px,10vw,136px);aspect-ratio:1;border-radius:50%;opacity:1}
+.dancer.in-orb svg{position:absolute;inset:7% 9% 9%;width:84%;height:84%}
+@media (max-width:900px){
+  .academy-site :is(.hero-photo,.page-hero-image)>.dancer.in-orb{left:auto;right:16px;top:auto;bottom:-28px;width:84px}
+}
+
 
 /* =========================================================================
    Interior pages

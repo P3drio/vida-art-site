@@ -21,18 +21,19 @@
   // viewBox 0 0 400 520. Class "g" = gold strokes. Each figure performs a ~30s loop in CSS.
   const FIGURES = {
     flamenco: [
-      ["", "M250 96c4-14-6-28-20-28-13 0-22 11-19 24 3 12 16 18 27 13"], ["", "M214 80a8 8 0 1 0 1 1"],
-      ["", "M230 118c-8 20-4 40-12 62-8 24-24 38-22 66"], ["", "M232 128c22-10 40-30 52-56 8-18 10-32 20-36 8-3 14 4 8 10"],
-      ["g", "M312 46c20-14 34-30 60-26 24 4 22 30 0 36-18 4-20-20 4-30"], ["", "M226 136c-30 8-58 28-80 56-14 18-26 40-34 62"],
-      ["", "M196 246c-30 20-62 60-84 108-12 26-26 48-44 60"], ["", "M198 246c26 30 40 80 46 130 4 30 18 52 34 62"],
-      ["g", "M68 414c30 10 52 24 80 22 30-2 48 12 76 10 24-2 40 2 54-8"], ["g", "M196 256c-14 40-36 86-74 130"],
-      ["g", "M200 258c6 46 4 100-6 168"], ["", "M200 440l-10 50M236 438l18 44"],
+      ["", "M228 70c11 0 18 9 16 19s-11 16-20 14-14-11-11-20 6-13 15-13Z"], ["g", "M238 66c6-8 16-6 16 2-6 2-10 0-16-2Z"],
+      ["", "M226 104c-6 18-6 36 0 54 4 14 4 28-2 40"], ["", "M228 116c18-16 28-38 26-62-1-14-8-24-18-28"], ["g", "M236 26c6-6 14-4 14 4"],
+      ["", "M224 120c-24 6-40 22-42 42 0 10 8 16 18 12"], ["g", "M182 162c-34 30-70 60-118 72"],
+      ["", "M224 196c-30 24-66 64-88 120-12 30-30 56-56 72 40 8 84 4 120-6 40 10 90 12 134 0-30-20-52-60-66-110-10-36-20-60-40-76"],
+      ["g", "M90 384c20 14 44 16 64 6 22 12 50 12 72 2 22 10 52 10 76-2"], ["", "M196 404l-6 40M236 404l10 38"],
     ],
     ballet: [
-      ["", "M214 84c2-12-8-22-20-20-11 2-17 14-12 24 5 9 18 11 26 4"], ["", "M186 66a7 7 0 1 0 1 1"],
-      ["", "M200 104c4 30 10 56 24 84"], ["", "M206 118c34-14 70-26 110-54"], ["", "M202 122c-34 4-70-6-104-26"],
-      ["g", "M164 196c30-16 80-22 124-8M172 208c32 8 74 8 110-4"], ["", "M224 200c-4 70-8 150-6 228l8 36"],
-      ["", "M214 200c-40 16-92 12-152-6l-26-8"], ["g", "M318 62c22-14 34-38 26-56"],
+      ["", "M206 74c10 0 17 8 16 18s-9 17-18 16-15-9-14-18 7-16 16-16Z"], ["g", "M214 70c6-6 14-4 15 3"],
+      ["", "M204 110c-2 14 2 26 8 38 8 18 10 34 6 50"], ["", "M206 124c-20-8-40-24-52-46-8-14-8-28 2-36"],
+      ["", "M208 124c30 0 60-10 88-28 16-10 30-14 44-10"],
+      ["g", "M168 200c26-14 64-18 104-6 10 3 16 10 6 14-34 10-76 10-112 2-10-2-10-8 2-10Z"],
+      ["", "M214 206c0 50-4 100-10 150-4 34-6 64-4 92"], ["", "M200 448c4 10 14 14 24 12"],
+      ["", "M226 204c36 14 74 26 118 32 22 3 38 2 50-4"], ["g", "M140 470c40-8 90-6 140 2"],
     ],
     guitar: [
       ["", "M210 90c2-14-10-24-22-20-12 4-16 18-8 28 7 8 22 7 28-4"], ["", "M196 112c-4 40-2 80 8 118"],
@@ -99,7 +100,88 @@
 
   if (!consulting) {
     const name = PAGE_FIG[pageKey] || FIG_NAMES[hash % FIG_NAMES.length];
-    document.querySelectorAll(".dancer").forEach((spot) => spot.replaceChildren(figureSvg(name)));
+    document.querySelectorAll(".dancer").forEach((spot) => {
+      spot.replaceChildren(figureSvg(name));
+      // The glass orb on the hero photo is empty: the figure lives inside it.
+      const frame = spot.parentElement && spot.parentElement.querySelector(":scope > .hero-photo, :scope > .page-hero-image");
+      if (frame) { frame.append(spot); spot.classList.add("in-orb"); }
+    });
+  }
+
+  // ---------- 1a. The dancer's tour (Academy header) ----------
+  // She steps out of the logo, travels along the bar to just before the first menu item, dances there and
+  // comes home: a 30 s loop built from poses. Between poses the motion eases in and out (smootherstep),
+  // steps arc up and down, turns read as a silhouette turning (scaleX follows a cosine), and the logo keeps
+  // a faint imprint of her while she is away. x is a share of the free space; y is in screen px (minus = up).
+  const BALLET = [
+    { t: 0 }, { t: 2 }, { t: 3, y: 2, sy: 0.96, r: -3 }, { t: 4.2, y: -3, sy: 1.03, r: 2 },
+    { t: 5.8, x: 0.18, r: 4, hop: [1, 6] }, { t: 7.6, x: 0.4, r: -2, hop: [2, 4] },
+    { t: 9, x: 0.52, y: -2, turn: 1 }, { t: 10.4, x: 0.72, r: 8, hop: [1, 10] },
+    { t: 11.4, x: 0.8, sy: 0.96 }, { t: 12.2, x: 0.82 },
+    { t: 13.4, x: 0.84, y: -2, r: 10 }, { t: 14.6, x: 0.84, y: -2, r: 6 }, { t: 15.6, x: 0.84, y: -2, r: 10 },
+    { t: 16.8, x: 0.86 }, { t: 18.2, x: 0.9, y: -3, sy: 1.03, turn: 2 }, { t: 19, x: 0.9, r: -4 },
+    { t: 19.8, x: 0.88, sx: -1, turn: 0.5 }, { t: 21.4, x: 0.62, sx: -1, r: 3, hop: [2, 4] },
+    { t: 22.8, x: 0.32, sx: -1, r: -6, hop: [1, 10] }, { t: 23.8, x: 0.2, sx: -1, sy: 0.96 },
+    { t: 25, x: 0.06, turn: 0.5 }, { t: 26, x: 0 },
+    { t: 27.2, y: 2, sy: 0.97, r: -9 }, { t: 28.4, y: 2, sy: 0.97, r: -9 }, { t: 29.6 }, { t: 30 },
+  ];
+  const FLAMENCO = [
+    { t: 0 }, { t: 1.6 }, { t: 2.6, r: -5, y: -2 }, { t: 3.4, r: 4 }, { t: 4, y: 1, sy: 0.97 },
+    { t: 4.3 }, { t: 4.6, y: 1, sy: 0.97 }, { t: 4.9 },
+    { t: 7.4, x: 0.3, r: -3, hop: [3, 2] }, { t: 9.6, x: 0.6, r: 3, hop: [3, 2] },
+    { t: 10.8, x: 0.66, y: -3, r: -7, turn: 1 }, { t: 12.6, x: 0.66, y: -3, r: -8 },
+    { t: 13.2, x: 0.68, y: 1, sy: 0.97 }, { t: 13.5, x: 0.68 }, { t: 13.8, x: 0.68, y: 1, sy: 0.97 }, { t: 14.1, x: 0.68 },
+    { t: 15.8, x: 0.88, r: 2, hop: [2, 3] }, { t: 17, x: 0.9, r: 7, y: -2 }, { t: 18.2, x: 0.9, r: -6, y: -2 },
+    { t: 19.4, x: 0.9, y: -4, sy: 1.03, turn: 1.5, sx: -1 }, { t: 20.4, x: 0.88, sx: -1, r: -8 },
+    { t: 23.4, x: 0.4, sx: -1, r: 2, hop: [4, 2] }, { t: 25.2, x: 0.08, sx: -1, hop: [2, 3] },
+    { t: 26.2, x: 0, turn: 0.5 }, { t: 26.6, y: 1, sy: 0.97 }, { t: 26.9 }, { t: 27.2, y: 1, sy: 0.97 },
+    { t: 28, r: -7, y: -2 }, { t: 29.2, r: -7, y: -2 }, { t: 30 },
+  ];
+  function tour(box, svg, steps) {
+    const dancer = svg.querySelector(".lg-dancer");
+    const target = document.querySelector(".header .main-nav a, .header .nav-toggle");
+    if (!dancer || !target || !dancer.animate) return;
+    const ghost = dancer.cloneNode(true);
+    ghost.setAttribute("class", "lg-ghost");
+    dancer.before(ghost);
+    dancer.style.animation = "none";
+    let anim = null;
+    const smoother = (u) => u * u * u * (u * (u * 6 - 15) + 10);
+    const full = steps.map((p) => ({ x: 0, y: 0, r: 0, sx: 1, sy: 1, ...p }));
+    const build = () => {
+      const keep = anim ? anim.currentTime : 0;
+      if (anim) anim.cancel();
+      const ctm = dancer.parentNode.getScreenCTM();
+      if (!ctm || !ctm.a) return;
+      const visible = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
+      const goal = [...document.querySelectorAll(".header .main-nav a, .header .nav-toggle")].find(visible) || target;
+      const space = Math.max(0, goal.getBoundingClientRect().left - 18 - ghost.getBoundingClientRect().right);
+      const k = 1 / ctm.a; // screen px -> logo units
+      const frames = [];
+      const total = full[full.length - 1].t;
+      for (let f = 0; f <= total * 20; f++) {
+        const t = f / 20;
+        let i = full.findIndex((p) => p.t >= t);
+        if (i <= 0) i = 1;
+        const a = full[i - 1], b = full[i];
+        const u = Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t || 1)));
+        const e = smoother(u);
+        const mix = (key) => a[key] + (b[key] - a[key]) * e;
+        let y = mix("y");
+        if (b.hop) y -= b.hop[1] * Math.abs(Math.sin(Math.PI * b.hop[0] * u));
+        const sx = b.turn ? a.sx * Math.cos(2 * Math.PI * b.turn * e) : mix("sx");
+        const x = mix("x") * space;
+        frames.push({ transform: `translate(${(x * k).toFixed(2)}px,${(y * k).toFixed(2)}px) rotate(${mix("r").toFixed(2)}deg) scale(${(Math.abs(sx) < 0.06 ? Math.sign(sx || 1) * 0.06 : sx).toFixed(3)},${mix("sy").toFixed(3)})` });
+      }
+      anim = dancer.animate(frames, { duration: total * 1000, iterations: Infinity });
+      anim.currentTime = keep || 0;
+      if (window.__vidaPaused) anim.pause();
+    };
+    build();
+    let timer = 0;
+    const onResize = () => { clearTimeout(timer); timer = setTimeout(build, 200); };
+    window.addEventListener("resize", onResize);
+    cleanups.push(() => { window.removeEventListener("resize", onResize); clearTimeout(timer); if (anim) anim.cancel(); });
   }
 
   // ---------- 1b. The live logo: Academy performs, Consulting stays still in darker ink ----------
@@ -122,6 +204,7 @@
       sr.className = "sr-only";
       sr.textContent = logoImg.getAttribute("alt") || "VIDA Art";
       box.after(sr);
+      if (!consulting && !calm) tour(box, svg, hash % 3 === 1 ? FLAMENCO : BALLET);
       if (window.__vidaPaused) requestAnimationFrame(() => document.getAnimations && document.getAnimations().forEach((a) => a.effect && a.effect.getTiming().iterations === Infinity && a.pause()));
     };
     if (cache[kind]) place(cache[kind]);
@@ -166,7 +249,25 @@
       let side = 1;
       let y = first.offsetTop + first.offsetHeight * 0.18;
       let d = `M${xs[side] - amp * 2} ${y - 30} C${xs[side]} ${y - 20} ${xs[side]} ${y - 10} ${xs[side]} ${y}`;
-      sections.slice(1).forEach((sec, i) => {
+      let rest = sections.slice(1);
+      // When a figure dances in the hero orb, the ribbon is hers: it leaves her feet, falls through the
+      // quiet gap beside the photo and crosses into the page margin under the hero.
+      const fig = first.querySelector(".dancer.in-orb svg");
+      if (fig && sections[1]) {
+        const mr = main.getBoundingClientRect();
+        const fr = fig.getBoundingClientRect();
+        const fx = fr.left - mr.left + fr.width * 0.5;
+        const fy = fr.top - mr.top + fr.height * 0.86;
+        side = fx < W / 2 ? 0 : 1;
+        const by = sections[1].offsetTop;
+        const reach = Math.min(64, Math.max(28, parseFloat(getComputedStyle(sections[1]).paddingTop) * 0.6));
+        const drop = Math.max(fy + 40, by - Math.min(90, (by - fy) * 0.3));
+        d = `M${fx.toFixed(1)} ${fy.toFixed(1)} C${fx - 26} ${fy + 60} ${fx + 18} ${(fy + drop) / 2} ${fx} ${drop}`;
+        d += ` C${fx} ${by} ${xs[side]} ${by} ${xs[side]} ${by + reach}`;
+        y = by + reach;
+        rest = sections.slice(2);
+      }
+      rest.forEach((sec, i) => {
         const by = sec.offsetTop;
         const reach = Math.min(64, Math.max(28, parseFloat(getComputedStyle(sec).paddingTop) * 0.6));
         const x = xs[side];
