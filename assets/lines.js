@@ -2,7 +2,8 @@
   "use strict";
 
   // VIDA lines (2026-12). Three pieces, all decorative and aria-hidden:
-  // 1. A dancer drawn in a few loose strokes, filling the empty hero arch (or the small dancer spot).
+  // 1. A small line figure beside the hero photo, a different artist per page; the header logo
+  //    performs a ~30s choreography on Academy pages and sits still in darker ink on Consulting.
   // 2. Academy: her ribbon runs down the page margins and draws itself as the visitor scrolls.
   // 3. A "Pause animations" button in the footer (WCAG 2.2.2) that pauses every looping animation.
   // Motion follows the visitor's scroll only; under prefers-reduced-motion the lines are simply drawn.
@@ -16,54 +17,119 @@
   const lang = (document.documentElement.lang || "en").toLowerCase().startsWith("es") ? "es" : "en";
   const consulting = body.classList.contains("consulting-site");
 
-  // ---------- 1. The dancer ----------
-  // viewBox 0 0 400 520. Class "g" = gold strokes (skirt ruffles, ribbon).
-  const DANCER = [
-    ["", "M250 96c4-14-6-28-20-28-13 0-22 11-19 24 3 12 16 18 27 13"],
-    ["", "M214 80a8 8 0 1 0 1 1"],
-    ["", "M230 118c-8 20-4 40-12 62-8 24-24 38-22 66"],
-    ["", "M232 128c22-10 40-30 52-56 8-18 10-32 20-36 8-3 14 4 8 10"],
-    ["g", "M312 46c20-14 34-30 60-26 24 4 22 30 0 36-18 4-20-20 4-30"],
-    ["", "M226 136c-30 8-58 28-80 56-14 18-26 40-34 62"],
-    ["", "M196 246c-30 20-62 60-84 108-12 26-26 48-44 60"],
-    ["", "M198 246c26 30 40 80 46 130 4 30 18 52 34 62"],
-    ["g", "M68 414c30 10 52 24 80 22 30-2 48 12 76 10 24-2 40 2 54-8"],
-    ["g", "M196 256c-14 40-36 86-74 130"],
-    ["g", "M200 258c6 46 4 100-6 168"],
-    ["", "M200 440l-10 50M236 438l18 44"],
-  ];
+  // ---------- 1. Line figures: a different artist on each page ----------
+  // viewBox 0 0 400 520. Class "g" = gold strokes. Each figure performs a ~30s loop in CSS.
+  const FIGURES = {
+    flamenco: [
+      ["", "M250 96c4-14-6-28-20-28-13 0-22 11-19 24 3 12 16 18 27 13"], ["", "M214 80a8 8 0 1 0 1 1"],
+      ["", "M230 118c-8 20-4 40-12 62-8 24-24 38-22 66"], ["", "M232 128c22-10 40-30 52-56 8-18 10-32 20-36 8-3 14 4 8 10"],
+      ["g", "M312 46c20-14 34-30 60-26 24 4 22 30 0 36-18 4-20-20 4-30"], ["", "M226 136c-30 8-58 28-80 56-14 18-26 40-34 62"],
+      ["", "M196 246c-30 20-62 60-84 108-12 26-26 48-44 60"], ["", "M198 246c26 30 40 80 46 130 4 30 18 52 34 62"],
+      ["g", "M68 414c30 10 52 24 80 22 30-2 48 12 76 10 24-2 40 2 54-8"], ["g", "M196 256c-14 40-36 86-74 130"],
+      ["g", "M200 258c6 46 4 100-6 168"], ["", "M200 440l-10 50M236 438l18 44"],
+    ],
+    ballet: [
+      ["", "M214 84c2-12-8-22-20-20-11 2-17 14-12 24 5 9 18 11 26 4"], ["", "M186 66a7 7 0 1 0 1 1"],
+      ["", "M200 104c4 30 10 56 24 84"], ["", "M206 118c34-14 70-26 110-54"], ["", "M202 122c-34 4-70-6-104-26"],
+      ["g", "M164 196c30-16 80-22 124-8M172 208c32 8 74 8 110-4"], ["", "M224 200c-4 70-8 150-6 228l8 36"],
+      ["", "M214 200c-40 16-92 12-152-6l-26-8"], ["g", "M318 62c22-14 34-38 26-56"],
+    ],
+    guitar: [
+      ["", "M210 90c2-14-10-24-22-20-12 4-16 18-8 28 7 8 22 7 28-4"], ["", "M196 112c-4 40-2 80 8 118"],
+      ["g", "M152 212c-22-6-34 18-20 32 10 10 4 26 20 32 22 8 46-6 50-26 4-18-10-30-28-30-10 0-14-6-22-8Z"],
+      ["g", "M196 228l124-98M320 130l16-12"], ["", "M204 126c30 6 62 10 92 12"],
+      ["", "M196 130c-26 20-34 50-30 84"], ["", "M204 232c-6 70-10 140-12 220M212 232c20 70 34 140 44 216"],
+      ["g", "M300 64v-34l22 6M300 64a7 6 0 1 1-1 0"],
+    ],
+    jazz: [
+      ["", "M206 70c2-12-8-22-20-20-11 2-17 14-12 24 5 9 18 11 26 4"], ["", "M196 94c0 34 4 64 10 92"],
+      ["", "M198 108c-20-30-44-52-74-70"], ["", "M202 108c26-26 52-46 84-60"],
+      ["", "M206 186c-40 20-90 30-150 30"], ["", "M206 186c44 16 96 22 160 14"],
+      ["g", "M190 100c-30 20-40 50-20 70 14 14 4 34-14 40"], ["g", "M290 40l6 6M80 30l-6 6M330 210l8 4"],
+    ],
+    painter: [
+      ["", "M176 82c2-13-9-23-21-20-12 3-16 17-9 27 7 9 22 8 28-3"], ["", "M162 104c-2 40 2 84 12 124"],
+      ["", "M166 120c28 4 56-4 84-22l22-14"], ["g", "M272 84l26-30M298 54c4-4 10-2 8 4"],
+      ["", "M160 124c-24 16-40 38-44 62"], ["g", "M92 192c-14-12 2-30 22-26 24 4 30 26 12 34-10 4-12-6-20-4-6 2-8 4-14-4Z"],
+      ["", "M174 228c-10 70-16 140-20 214M178 228c22 66 34 136 40 212"],
+      ["g", "M262 120h110v150H262ZM280 270l-24 190M354 270l24 190M317 270v180"], ["g", "M282 150c24 30 50 10 72 40M286 230c20-24 44-10 66-30"],
+    ],
+    violin: [
+      ["", "M212 78c-4-14-20-18-30-10-10 8-8 24 4 30 10 4 22-2 26-12"], ["", "M196 104c-2 44 2 86 10 128"],
+      ["g", "M206 112c22-6 48-2 64 10 14 10 8 26-6 26-10 0-14 10-26 10-18 0-26-12-38-16-10-4-12-24 6-30Z"],
+      ["g", "M270 124l62-26"], ["", "M200 120c30 18 52 34 70 40"],
+      ["", "M196 124c-30 14-50 34-70 34"], ["g", "M112 112l60 112"],
+      ["", "M206 232c-8 70-12 140-14 218M212 232c18 70 28 140 30 214"], ["g", "M318 54c14-8 26-20 24-36M96 70c-8-10-6-24 6-30"],
+    ],
+  };
+  const FIG_NAMES = Object.keys(FIGURES);
+  // One figure per page, chosen so neighbouring pages differ (EN and ES twins share one).
+  const PAGE_FIG = {
+    home: "flamenco", academy: "ballet", "academy-programs": "jazz", "academy-events": "painter",
+    "academy-campuses": "violin", "academy-campuses-heritage": "guitar", "academy-campuses-somerset": "flamenco",
+    about: "guitar", contact: "ballet", enrollment: "jazz", "la-huella": "painter",
+    blog: "violin", "blog-after-school": "flamenco", "blog-arts-and-learning": "painter", "blog-la-huella": "ballet",
+  };
+  const ES = { campus: "campuses", eventos: "events", programas: "programs", inscripcion: "enrollment", "arte-y-aprendizaje": "arts-and-learning" };
+  let pageKey = (document.documentElement.dataset.page || location.pathname)
+    .replace(/^\/+|\/+$/g, "").replace(/\//g, "-").replace(/^es(-|$)/, "") || "home";
+  for (const [es, en] of Object.entries(ES)) pageKey = pageKey.replace(new RegExp("(^|-)" + es + "(?=-|$)"), "$1" + en);
+  let hash = 0;
+  for (const ch of pageKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
 
-  function dancerSvg() {
+  function figureSvg(name) {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 400 520");
-    svg.setAttribute("class", "vl");
+    svg.setAttribute("class", "vl fig-" + name);
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
-    DANCER.forEach(([cls, d], i) => {
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "vl-body");
+    FIGURES[name].forEach(([cls, d], i) => {
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", d);
       p.setAttribute("pathLength", "1");
       if (cls) p.setAttribute("class", cls);
       p.style.setProperty("--i", i);
-      svg.appendChild(p);
+      g.appendChild(p);
     });
+    svg.appendChild(g);
     return svg;
   }
 
   if (!consulting) {
-    document.querySelectorAll(".dancer").forEach((spot) => {
-      const hero = spot.closest(".hero,.page-hero,.enroll-hero");
-      const frame = hero && hero.querySelector(".hero-photo,.page-hero-image");
-      const empty = frame && !frame.querySelector("img") ? frame : null;
-      const host = empty ? document.createElement("div") : spot;
-      if (empty) {
-        host.className = "dancer in-arch";
-        host.setAttribute("aria-hidden", "true");
-        empty.appendChild(host);
-        spot.hidden = true;
-      }
-      host.replaceChildren(dancerSvg());
-    });
+    const name = PAGE_FIG[pageKey] || FIG_NAMES[hash % FIG_NAMES.length];
+    document.querySelectorAll(".dancer").forEach((spot) => spot.replaceChildren(figureSvg(name)));
+  }
+
+  // ---------- 1b. The live logo: Academy performs, Consulting stays still in darker ink ----------
+  const logoImg = document.querySelector(".header .brand-logo img");
+  if (logoImg) {
+    const kind = consulting ? "consulting" : "academy";
+    const url = logoImg.getAttribute("src").replace(/vida-logo-[a-z-]+\.webp$/, "vida-logo-live-" + kind + ".svg");
+    const cache = window.__vidaLogoCache || (window.__vidaLogoCache = {});
+    const place = (markup) => {
+      if (!logoImg.isConnected) return;
+      const box = document.createElement("span");
+      box.className = "live-logo perf-" + (hash % 3) + (consulting ? " is-consulting" : " is-academy");
+      box.innerHTML = markup;
+      const svg = box.querySelector("svg");
+      if (!svg) return;
+      svg.removeAttribute("role");
+      svg.setAttribute("aria-hidden", "true");
+      logoImg.replaceWith(box);
+      const sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = logoImg.getAttribute("alt") || "VIDA Art";
+      box.after(sr);
+      if (window.__vidaPaused) requestAnimationFrame(() => document.getAnimations && document.getAnimations().forEach((a) => a.effect && a.effect.getTiming().iterations === Infinity && a.pause()));
+    };
+    if (cache[kind]) place(cache[kind]);
+    else fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => {
+      if (!/^\s*<svg[\s>]/.test(t) || /<script/i.test(t)) return;
+      cache[kind] = t;
+      place(t);
+    }).catch(() => { /* keep the static logo */ });
   }
 
   // ---------- 2. The ribbon (Academy) ----------
@@ -163,6 +229,7 @@
     ? (lang === "es" ? "Reanudar animaciones" : "Play animations")
     : (lang === "es" ? "Pausar animaciones" : "Pause animations");
   const apply = () => {
+    window.__vidaPaused = paused;
     document.documentElement.classList.toggle("motion-paused", paused);
     if (document.getAnimations) document.getAnimations().forEach((a) => {
       if (a.effect && a.effect.getTiming && a.effect.getTiming().iterations === Infinity) paused ? a.pause() : a.play();
