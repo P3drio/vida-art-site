@@ -102,6 +102,17 @@ AREAS = {
 }
 
 
+# Consulting is reached by email and WhatsApp only (no phone line, no forms).
+UTILITY_CONTACT = {
+    "academy": '<a class="utility-phone" href="tel:+17867680422">(786) 768-0422</a>',
+    "consulting": '<a class="utility-phone" href="https://wa.me/17867680422" target="_blank" rel="noopener">WhatsApp (786) 768-0422</a>',
+}
+FOOTER_CONTACT = {
+    "academy": '<a class="tel" href="tel:+17867680422">+1&nbsp;(786)&nbsp;768-0422</a>',
+    "consulting": '<a href="https://wa.me/17867680422" target="_blank" rel="noopener">WhatsApp +1&nbsp;(786)&nbsp;768-0422</a>',
+}
+
+
 def header(area):
     a = AREAS[area]
     switch = [
@@ -122,7 +133,7 @@ def header(area):
 {switch[1]}
 </div>
 <div class="utility-meta">
-<a class="utility-phone" href="tel:+17867680422">(786) 768-0422</a>
+{UTILITY_CONTACT[area]}
 <div class="lang-toggle" role="group" aria-label="Language / Idioma">
 <a data-language-switch="en" href="/" lang="en">EN</a><a data-language-switch="es" href="/es/" lang="es">ES</a>
 </div>
@@ -171,7 +182,7 @@ def footer(area):
 <div class="footer-col footer-contact">
 <h2 class="footer-heading">{t("Contacto", "Contact")}</h2>
 <a href="mailto:vidaartacademy@gmail.com">vidaartacademy@gmail.com</a>
-<a class="tel" href="tel:+17867680422">+1&nbsp;(786)&nbsp;768-0422</a>
+{FOOTER_CONTACT[area]}
 </div>
 </div>
 <div class="footer-bottom">
