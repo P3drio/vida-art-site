@@ -102,9 +102,18 @@
     const name = PAGE_FIG[pageKey] || FIG_NAMES[hash % FIG_NAMES.length];
     document.querySelectorAll(".dancer").forEach((spot) => {
       spot.replaceChildren(figureSvg(name));
-      // The glass orb on the hero photo is empty: the figure lives inside it.
+      // The figure stands in her own disc at the front edge of the hero.
       const frame = spot.parentElement && spot.parentElement.querySelector(":scope > .hero-photo, :scope > .page-hero-image");
-      if (frame) { frame.append(spot); spot.classList.add("in-orb"); }
+      if (frame) {
+        // In the DOM she stays inside the photo box on phones and at the hero's front edge on wide screens.
+        const wide = window.matchMedia("(min-width: 901px)");
+        const home = spot.parentElement;
+        const place = () => (wide.matches ? home : frame).append(spot);
+        place();
+        wide.addEventListener("change", place);
+        cleanups.push(() => wide.removeEventListener("change", place));
+        spot.classList.add("in-orb");
+      } else if (spot.closest(".enroll-hero")) spot.classList.add("in-orb");
     });
   }
 
@@ -373,12 +382,9 @@
         const fx = fr.left - mr.left + fr.width * 0.5;
         const fy = fr.top - mr.top + fr.height * 0.86;
         side = fx < W / 2 ? 0 : 1;
-        const by = sections[1].offsetTop;
-        const reach = Math.min(64, Math.max(28, parseFloat(getComputedStyle(sections[1]).paddingTop) * 0.6));
-        const drop = Math.max(fy + 40, by - Math.min(90, (by - fy) * 0.3));
-        d = `M${fx.toFixed(1)} ${fy.toFixed(1)} C${fx - 26} ${fy + 60} ${fx + 18} ${(fy + drop) / 2} ${fx} ${drop}`;
-        d += ` C${fx} ${by} ${xs[side]} ${by} ${xs[side]} ${by + reach}`;
-        y = by + reach;
+        const nx = xs[side];
+        d = `M${fx.toFixed(1)} ${fy.toFixed(1)} C${fx} ${fy + 56} ${nx} ${fy + 24} ${nx} ${fy + 130}`;
+        y = fy + 130;
         rest = sections.slice(2);
       }
       rest.forEach((sec, i) => {

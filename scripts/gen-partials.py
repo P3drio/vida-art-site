@@ -153,9 +153,7 @@ def header(area):
 </div>
 </header>
 <script src="/assets/nav.js" defer></script>
-<script src="/assets/reveal.js" defer></script>
 <script src="/assets/lines.js" defer></script>
-<script src="/assets/fx.js" defer></script>
 """
 
 
