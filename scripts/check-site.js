@@ -11,6 +11,8 @@
 // 10. A page never shows the same photo twice.
 // 11. Headings never skip a level.
 // 12. The home hero lets a family pick a discipline (links into Programs), not just read about it.
+// 13. The logo is a still image: no script or animation touches it (Pedro, 2026-12-23).
+// 14. Pages that sell something end with a next step (a button in <main>).
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -63,7 +65,13 @@ for (const file of walk(ROOT)) {
   if (/class="card-ph"[^>]*>\s*<span>/.test(html)) failures.push(`${rel}: class card repeats its title in the image area`);
 }
 
+for (const f of fs.readdirSync(path.join(ROOT, "assets")).filter((n) => n.endsWith(".js"))) if (/brand-logo|vida-logo|dancer-sprite/.test(fs.readFileSync(path.join(ROOT, "assets", f), "utf8"))) failures.push(`assets/${f}: script touches the logo`);
+if (/live-logo|\.lg-|vida-perf/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8"))) failures.push("styles.css: animated logo styles");
+
 const { pairs } = require("./routes");
+for (const en of ["/about/", "/academy/", "/academy/programs/", "/academy/campuses/", "/academy/events/", "/consulting/", "/consulting/services/", "/consulting/approach/", "/consulting/about/", "/consulting/la-huella/"]) {
+  for (const url of pairs.find((p) => p[1] === en)) if (!/<main[\s\S]*class="btn[\s\S]*<\/main>/.test(fs.readFileSync(path.join(ROOT, url, "index.html"), "utf8"))) failures.push(`${url}: ends without a next step`);
+}
 const outline = (url) => {
   const main = (fs.readFileSync(path.join(ROOT, url, "index.html"), "utf8").match(/<main[\s\S]*<\/main>/) || [""])[0];
   return [...main.matchAll(/<(section|article|h1|h2|h3)\b(?:[^>]*?\sclass="([^"]*)")?/g)].map((m) => m[1] + "." + (m[2] || "")).join(" ");

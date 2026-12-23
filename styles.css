@@ -60,6 +60,10 @@
   --stage-dim:#EDBDBF;           /* large type only */
   --stage-rule:rgb(255 255 255 / .26);
   --house:var(--night-900);
+  --foot-text:#E7DCD3;
+  --foot-dim:#A69890;
+  --ivory:#F3F1EC;
+  --rule-ivory:#D5D0C5;
 
   /* type */
   --font-display:"Fraunces",Georgia,"Times New Roman",serif;
@@ -198,8 +202,8 @@ main>section{position:relative;padding-block:var(--band-y)}
 /* ---------- Utility bar ---------- */
 .utility-bar{background:var(--ink-900);color:#E9DED4;font-size:var(--fs-14)}
 .consulting-site .utility-bar{background:#0D2627;color:#D9E3E0}
-.utility-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);min-height:var(--utility-h)}
-.identity-switch{display:flex;align-items:center;gap:var(--space-5)}
+.utility-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);min-height:var(--utility-h)}
+.identity-switch{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-5)}
 .identity-switch a{position:relative;padding:10px 0;font-weight:600;letter-spacing:.02em;opacity:.78;transition:opacity var(--dur-1) linear}
 .identity-switch a:hover{opacity:1}
 .identity-switch a.is-active{opacity:1}
@@ -298,7 +302,7 @@ main>:is(.hero:not(.has-bill),.page-hero.with-photo)+:is(section,article){paddin
 main>section.doors{padding-bottom:0}
 .doors-title{grid-column:1/-1;margin-bottom:clamp(36px,4vw,56px)}
 .door{display:flex;flex-direction:column;align-items:flex-start;padding:0 clamp(28px,4vw,64px) var(--band-y) 0}
-.door.is-consulting{margin-right:calc(-1 * var(--bleed-vw));padding:0 var(--bleed-vw) var(--band-y) clamp(28px,4vw,64px);background:#F3F1EC}
+.door.is-consulting{margin-right:calc(-1 * var(--bleed-vw));padding:0 var(--bleed-vw) var(--band-y) clamp(28px,4vw,64px);background:var(--ivory)}
 .door-photo{width:100%;height:clamp(230px,28vw,380px);margin-bottom:var(--space-6);overflow:hidden}
 .door.is-consulting .door-photo{margin-left:calc(-1 * clamp(28px,4vw,64px));width:calc(100% + clamp(28px,4vw,64px))}
 .door-photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%)}
@@ -307,8 +311,8 @@ main>section.doors{padding-bottom:0}
 .door.is-consulting h3 a:hover{color:var(--teal-700)}
 .door>p{max-width:34rem;margin:var(--space-3) 0 var(--space-5);color:var(--text-muted)}
 .door .row-links,.door ul{width:100%}
-.door ul{list-style:none;border-bottom:1px solid #D5D0C5}
-.door li{padding:12px 0;border-top:1px solid #D5D0C5;font-size:var(--fs-16);font-weight:600}
+.door ul{list-style:none;border-bottom:1px solid var(--rule-ivory)}
+.door li{padding:12px 0;border-top:1px solid var(--rule-ivory);font-size:var(--fs-16);font-weight:600}
 .door .door-note{margin-top:var(--space-4);font-size:var(--fs-16)}
 .door .btn{margin-top:auto}
 .door ul+.btn{margin-top:var(--space-6)}
@@ -346,21 +350,7 @@ main>section.doors{padding-bottom:0}
 /* Line art: the dancer and her ribbon (assets/lines.js) */
 .vl path{fill:none;stroke:var(--accent);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
 .vl path.g{stroke:var(--gold-400);stroke-width:9}
-/* Live logo (assets/lines.js inlines brand/logo/vida-logo-live-*.svg) */
-.live-logo{display:block;height:52px}
-.live-logo svg{display:block;height:100%;width:auto;overflow:visible}
-.live-logo .c-gd{fill:#6B4F1C}.live-logo .c-g{fill:#8A6212}.live-logo .c-gm{fill:#A67C26}
-.live-logo .c-rd{fill:#9B1C2E}.live-logo .c-r{fill:#C62B2C}
-.live-logo.is-consulting .c-gd{fill:#3B2E17}.live-logo.is-consulting .c-g{fill:#0D2627}.live-logo.is-consulting .c-gm{fill:#6E5428}
-.live-logo.is-consulting .c-rd{fill:#4A1420}.live-logo.is-consulting .c-r{fill:#6B1E2A}
-.lg-subtext{font:600 40px/1 var(--font-body);letter-spacing:.32em}
-.lg-dancer,.lg-notes,.lg-swirl,.lg-staff,.lg-dot,.vl-body{transform-box:fill-box}
-.lg-dancer{transform-origin:45% 100%;pointer-events:none}
-.lg-ghost{opacity:.16;pointer-events:none}
-.lg-sprite{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform}
-.live-logo{position:relative;z-index:1}
-.lg-swirl{transform-origin:50% 50%}
-.lg-notes{transform-origin:50% 100%}
+.vl-body{transform-box:fill-box}
 .vl-body{transform-origin:50% 100%}
 main:has(>.vida-ribbon){position:relative}
 .vida-ribbon{position:absolute;left:0;top:0;z-index:1;width:100%;overflow:visible;pointer-events:none}
@@ -369,88 +359,13 @@ main:has(>.vida-ribbon){position:relative}
 .motion-toggle{min-height:36px;padding:0 16px;border:1px solid rgb(255 255 255 / .28);border-radius:var(--r-pill);background:none;color:inherit;font:600 var(--fs-14)/1 var(--font-body);cursor:pointer}
 .motion-toggle:hover{border-color:var(--highlight);color:var(--white)}
 
-@media (max-width:640px){.live-logo{height:44px}}
-
-/* 30-second performance loops (Academy logo dances in the header; page figures move).
-   Paused by the footer button (WCAG 2.2.2) and off under reduced motion. */
+/* 30-second loops of the page figures. Paused by the footer button (WCAG 2.2.2), off under reduced motion. */
 @media (prefers-reduced-motion:no-preference){
-  .is-academy .lg-dancer{animation:vida-perf-a 30s cubic-bezier(.45,.05,.35,1) infinite}
-  .is-academy.perf-1 .lg-dancer{animation-name:vida-perf-b}
-  .is-academy.perf-2 .lg-dancer{animation-name:vida-perf-c}
-  .is-academy .lg-notes{animation:vida-notes 30s ease-in-out infinite}
-  .is-academy .lg-swirl{animation:vida-swirl 30s ease-in-out infinite}
-  .is-academy .lg-staff{animation:vida-staff 30s ease-in-out infinite}
-  .is-academy .lg-dot{animation:vida-dot 7.5s ease-in-out infinite}
   .dancer .vl-body{animation:vida-figure 30s cubic-bezier(.45,.05,.35,1) infinite}
   .dancer .fig-ballet .vl-body{animation-name:vida-figure-b}
   .dancer :is(.fig-guitar,.fig-violin) .vl-body{animation-name:vida-figure-c}
   .dancer .fig-painter .vl-body{animation-name:vida-figure-b;animation-delay:-9s}
 }
-@keyframes vida-perf-a{ /* relevé, sway, turn, leap, arabesque, bow */
-  0%,6%{transform:none}
-  10%{transform:translateY(-5%) scaleY(1.03)}
-  14%{transform:none}
-  20%{transform:rotate(-6deg)}
-  26%{transform:rotate(5deg)}
-  30%{transform:none}
-  34%{transform:skewX(-8deg) translateY(-3%)}
-  38%{transform:skewX(8deg) translateY(-3%)}
-  42%{transform:skewX(-5deg)}
-  46%{transform:none}
-  50%{transform:translate(-3%,-12%) rotate(-4deg)}
-  54%{transform:translateY(1%)}
-  58%{transform:none}
-  64%,70%{transform:rotate(7deg) translateY(-2%)}
-  76%{transform:none}
-  84%,88%{transform:rotate(-8deg) translateY(2%)}
-  94%,100%{transform:none}
-}
-@keyframes vida-perf-b{ /* flamenco: stamps, quick turns, held pose */
-  0%,4%{transform:none}
-  8%,16%{transform:translateY(-3%)}
-  10%,14%,18%{transform:translateY(1%)}
-  22%{transform:none}
-  28%{transform:skewX(9deg) rotate(3deg)}
-  34%{transform:skewX(-9deg) rotate(-4deg)}
-  40%{transform:none}
-  46%{transform:skewX(6deg)}
-  50%{transform:none}
-  56%,66%{transform:rotate(-7deg) translateY(-4%)}
-  72%{transform:rotate(4deg)}
-  78%{transform:none}
-  84%{transform:translateY(-10%) rotate(3deg)}
-  88%{transform:translateY(1%)}
-  92%,100%{transform:rotate(-3deg)}
-}
-@keyframes vida-perf-c{ /* lyrical: slow waves and a long leap */
-  0%,8%{transform:none}
-  16%{transform:rotate(6deg) translateY(-3%)}
-  24%{transform:rotate(-6deg) translateY(-3%)}
-  32%{transform:none}
-  40%{transform:translate(3%,-14%) rotate(5deg)}
-  45%{transform:translate(4%,1%)}
-  52%{transform:skewX(-7deg)}
-  58%{transform:translate(2%,-10%) rotate(-5deg)}
-  64%{transform:none}
-  76%,82%{transform:scaleY(.96) rotate(-7deg)}
-  90%,100%{transform:none}
-}
-@keyframes vida-notes{
-  0%,8%,100%{transform:none;opacity:1}
-  18%{transform:translateY(-6%) rotate(-3deg)}
-  30%{transform:translateY(2%)}
-  46%{transform:translateY(-9%) rotate(4deg);opacity:.75}
-  60%{transform:none;opacity:1}
-  74%{transform:translateY(-5%) rotate(-2deg)}
-}
-@keyframes vida-swirl{
-  0%,100%{transform:none}
-  25%{transform:rotate(-4deg) scale(1.02)}
-  50%{transform:rotate(3deg) scale(.99)}
-  75%{transform:rotate(-2deg) scale(1.01)}
-}
-@keyframes vida-staff{0%,100%{opacity:1}40%{opacity:.6}60%{opacity:1}80%{opacity:.75}}
-@keyframes vida-dot{0%,100%{transform:none}50%{transform:translateY(-12%)}}
 @keyframes vida-figure{
   0%,4%{transform:none}
   12%{transform:rotate(-6deg) translateY(-3%)}
@@ -648,17 +563,17 @@ main.store-page>section{padding:0}
 /* =========================================================================
    Footer
    ========================================================================= */
-.site-footer{padding-top:clamp(56px,7vw,96px);padding-bottom:var(--space-6);background:var(--night-900);color:#E7DCD3}
+.site-footer{padding-top:clamp(56px,7vw,96px);padding-bottom:var(--space-6);background:var(--night-900);color:var(--foot-text)}
 .consulting-site .site-footer{background:#0D2627;color:#D9E3E0}
 .footer-inner{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
 .footer-logo img{width:auto;height:56px}
 .footer-tagline{max-width:22rem;margin-top:var(--space-5);color:#CDBFB6;font-size:var(--fs-16)}
 .consulting-site .footer-tagline{color:#B9CEC9}
-.footer-region{margin-top:var(--space-3);color:#A69890;font-size:var(--fs-14)}
+.footer-region{margin-top:var(--space-3);color:var(--foot-dim);font-size:var(--fs-14)}
 .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}
 .footer-heading{margin:0 0 var(--space-3);color:var(--gold-200);font:700 var(--fs-16)/1.4 var(--font-body);letter-spacing:0}
 .consulting-site .footer-heading{color:var(--highlight-soft)}
-.footer-col>a{font-size:var(--fs-16);opacity:.88;transition:opacity var(--dur-1) linear,color var(--dur-1) linear}
+.footer-col>a{max-width:100%;overflow-wrap:anywhere;font-size:var(--fs-16);opacity:.88;transition:opacity var(--dur-1) linear,color var(--dur-1) linear}
 .footer-col>a:hover{opacity:1;color:var(--white)}
 .ft-social{display:flex;justify-content:center;margin-top:var(--space-6)}
 .ft-social ul{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(8px,2.4vw,14px);list-style:none}
@@ -666,9 +581,9 @@ main.store-page>section{padding:0}
 .soc svg{width:18px;height:18px;fill:currentColor}
 .soc:hover{background:var(--highlight);border-color:var(--highlight);color:var(--ink-900)}
 .consulting-site .soc:hover{background:var(--highlight-soft);border-color:var(--highlight-soft)}
-.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-3) var(--space-6);margin-top:clamp(40px,5vw,64px);padding-top:var(--space-5);border-top:1px solid rgb(255 255 255 / .12);color:#A69890;font-size:var(--fs-14)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-3) var(--space-6);margin-top:clamp(40px,5vw,64px);padding-top:var(--space-5);border-top:1px solid rgb(255 255 255 / .12);color:var(--foot-dim);font-size:var(--fs-14)}
 .footer-lang{display:inline-flex;gap:var(--space-4)}
-.footer-lang a{display:inline-flex;align-items:center;min-height:32px;font-weight:700;color:#E7DCD3;opacity:.7}
+.footer-lang a{display:inline-flex;align-items:center;min-height:32px;font-weight:700;color:var(--foot-text);opacity:.7}
 .footer-lang a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold-400)}
 
 /* =========================================================================
@@ -736,7 +651,7 @@ main>section.credentials{padding-block:0 clamp(48px,6vw,88px);background:var(--s
 /* =========================================================================
    Motion. Three moments, each with a job; everything else holds still.
    1. The curtain: the opening photo parts from its centre once, on load.
-   2. The logo dancer, the page figure and her ribbon (assets/lines.js).
+   2. The page figure and her ribbon (assets/lines.js).
    3. The page turn: a short cross-fade between pages, header in place.
    ========================================================================= */
 @media (prefers-reduced-motion:no-preference){
