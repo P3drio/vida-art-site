@@ -9,7 +9,7 @@ Every photo on the site is VIDA's own and self-hosted. No stock, no AI images, n
 
 ## Before launch (VIDA)
 1. Written image consent for every minor shown. The photos are now much larger than before, so this is a ship-gate item.
-2. Original files, 2000 px or wider, for the heroes. Current files are 600 to 1000 px, so they look soft on large screens: Latin dance (home), ballet (Academy), music theory (Consulting).
+2. Original files, 2000 px or wider, for the heroes. Current files are 600 to 1000 px, so the design shows them at 640 px wide or less, where they stay sharp. Larger originals would allow bigger photos: Latin dance (home), ballet (Academy), flamenco (La Huella).
 3. A Hip Hop class photo. The programs page uses a typographic tile until it arrives.
 4. Consulting has no photo of VIDA working with school staff. The former hero had no confirmed source, so a VIDA class photo replaces it.
 5. Confirm the source file of the founder portrait.

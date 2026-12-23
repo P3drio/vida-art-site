@@ -1,16 +1,14 @@
 (() => {
   "use strict";
 
-  // Playbill: pointing at, focusing or (on touch) scrolling past a discipline shows its photo.
+  // The bill: pointing at or focusing a discipline parts the hero photo to show it.
   // The names are plain links to the class on the Programs page, so nothing depends on this script.
-  if (window.__vidaPlaybill) window.__vidaPlaybill();
-  const section = document.querySelector(".playbill");
-  if (!section) return;
-  const stage = section.querySelector(".playbill-stage");
-  const links = Array.from(section.querySelectorAll("a[data-photo-src]"));
-  if (!stage || !links.length) return;
-
+  const bill = document.querySelector(".bill");
+  const stage = document.querySelector(".has-bill .hero-photo");
+  if (!bill || !stage) return;
+  const links = Array.from(bill.querySelectorAll("a[data-photo-src]"));
   let current = links.find((a) => a.classList.contains("is-on")) || links[0];
+  let timer = 0;
 
   function show(link) {
     if (link === current) return;
@@ -24,33 +22,22 @@
     // Swap only once the photo is ready, and only if the visitor is still on that name.
     img.decode().then(() => {
       if (current !== link) return;
-      stage.append(img);
-      img.getBoundingClientRect(); // start from transparent
+      const shown = stage.querySelectorAll("img");
+      shown[shown.length - 1].after(img);
+      img.getBoundingClientRect(); // start with the curtain closed
       img.classList.remove("is-entering");
-      setTimeout(() => { while (stage.children.length > 1 && stage.lastElementChild === img) stage.firstElementChild.remove(); }, 460);
+      clearTimeout(timer);
+      // The first photo stays underneath: it holds the frame's size and its alt text.
+      timer = setTimeout(() => stage.querySelectorAll("img:not(:first-child):not(:last-of-type)").forEach((n) => n.remove()), 600);
     }).catch(() => { /* keep the photo on stage */ });
   }
 
-  const hover = window.matchMedia("(hover: hover) and (min-width: 901px)");
+  // A mouse pointer passing over names to reach another one should not flicker through every photo.
+  const mouse = window.matchMedia("(hover: hover)");
+  let intent = 0;
   links.forEach((a) => {
-    a.addEventListener("pointerenter", () => { if (hover.matches) show(a); });
+    a.addEventListener("pointerenter", () => { if (!mouse.matches) return; clearTimeout(intent); intent = setTimeout(() => show(a), 90); });
+    a.addEventListener("pointerleave", () => clearTimeout(intent));
     a.addEventListener("focus", () => show(a));
   });
-
-  // Touch and narrow screens: the name crossing the reading line under the photo is the one on stage.
-  let frame = 0;
-  const onScroll = () => {
-    if (frame || hover.matches) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const box = section.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > window.innerHeight) return;
-      const line = stage.getBoundingClientRect().bottom + 90;
-      let best = links[0];
-      for (const a of links) if (a.getBoundingClientRect().top <= line) best = a;
-      show(best);
-    });
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.__vidaPlaybill = () => window.removeEventListener("scroll", onScroll);
 })();

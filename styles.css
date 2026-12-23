@@ -55,6 +55,11 @@
   --highlight-soft:var(--gold-200);
   --on-accent:var(--white);
   --focus:#1F4FD1;
+  --stage:var(--red-600);        /* the ground a page opens and closes on */
+  --on-stage:#FBECE9;
+  --stage-dim:#EDBDBF;           /* large type only */
+  --stage-rule:rgb(255 255 255 / .26);
+  --house:var(--night-900);
 
   /* type */
   --font-display:"Fraunces",Georgia,"Times New Roman",serif;
@@ -76,6 +81,7 @@
   --bleed-vw:max(var(--gutter),calc((100vw - var(--container)) / 2));
   --bleed:max(var(--gutter),calc((100% - var(--container)) / 2));
   --band-y:clamp(72px,9vw,128px);
+  --hang:clamp(40px,5vw,72px);   /* how far an opening photo hangs over the hem */
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
 
   /* shape */
@@ -99,6 +105,10 @@
   --surface:#FFFFFF;
   --surface-2:#ECE8E0;
   --surface-inverse:#0D2627;
+  --stage:#0D2627;
+  --on-stage:#CBD8D5;
+  --stage-dim:#9FB3AF;
+  --house:#0D2627;
   --border:#DED8CC;
   --border-strong:#C9C0B0;
   --border-control:#4E5755;
@@ -176,12 +186,14 @@ table{border-collapse:collapse}
 /* ---------- Bands (full-bleed) ---------- */
 main>section,main>article,.site-footer,.utility-bar{padding-inline:var(--bleed)}
 main>section{position:relative;padding-block:var(--band-y)}
-.vida-events{background:var(--accent-strong);color:var(--text-inverse)}
-.band-dark,.enroll-hero{background:var(--surface-inverse);color:var(--text-inverse)}
-.band-dark p,.enroll-hero .lead,.vida-events p{color:var(--text-inverse)}
-.band-wine,.huella{background:var(--accent-strong);color:var(--text-inverse)}
-.band-wine p,.huella p{color:#F1DFD6}
-.consulting-site .band-wine p,.consulting-site .huella p{color:#D7ECE8}
+.huella,.vida-events{background:var(--house);color:var(--text-inverse)}
+.band-dark{background:var(--surface-inverse);color:var(--text-inverse)}
+.hero,.page-hero,.enroll-hero,.cta-panel,.contact{background:var(--stage);color:var(--white)}
+.band-dark p,.vida-events p{color:var(--text-inverse)}
+.band-wine{background:var(--accent-strong);color:var(--text-inverse)}
+.band-wine p{color:#F1DFD6}
+.huella p{color:var(--text-inverse-muted)}
+.consulting-site .band-wine p{color:#D7ECE8}
 
 /* ---------- Utility bar ---------- */
 .utility-bar{background:var(--ink-900);color:#E9DED4;font-size:var(--fs-14)}
@@ -246,83 +258,89 @@ main>section{position:relative;padding-block:var(--band-y)}
 .section-heading>p{max-width:42rem;margin-top:var(--space-5);color:var(--text-muted);font-size:var(--fs-20)}
 
 /* =========================================================================
-   Stage heroes (Home, Academy)
-   VIDA's own stage photography carries the page: a dark house on one side,
-   the lit stage on the other. Copy never sits on a face.
+   Openings: the curtain
+   Every page opens on one flat field of colour (curtain red; deep teal for
+   Consulting). The photograph hangs inside it at a size its file can hold, and
+   parts like a curtain once. Copy never sits on a photo.
    ========================================================================= */
-.hero{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:clamp(32px,5vw,80px);min-height:clamp(560px,calc(100svh - var(--header-h) - var(--utility-h) - 40px),800px);background:var(--surface-inverse);color:var(--text-inverse)}
-main>section.hero{padding-block:clamp(48px,6vw,88px)}
-.hero-copy{position:relative;z-index:2}
+.hero,.page-hero.with-photo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(48%,640px));align-items:center;gap:var(--space-7) clamp(32px,5vw,80px)}
+main>section:is(.hero,.page-hero.with-photo){padding-block:clamp(40px,4vw,56px) 0}
+.hero-copy,.page-hero.with-photo>div:first-of-type:not(.dancer){padding-bottom:clamp(40px,4vw,56px)}
 .hero h1{max-width:11ch;font-size:var(--fs-display);line-height:.98;letter-spacing:-.025em}
-.hero .lead{max-width:31rem;color:var(--text-inverse)}
-.hero-photo{position:absolute;z-index:1;inset:0 0 0 34%}
-.hero-photo>img{width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%)}
-.hero-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--surface-inverse) 0%,rgb(20 14 16 / .82) 18%,rgb(20 14 16 / .28) 40%,transparent 58%)}
-.hero-left .hero-photo{inset:0 34% 0 0}
-.hero-left .hero-photo::before{background:linear-gradient(270deg,var(--surface-inverse) 0%,rgb(20 14 16 / .82) 18%,rgb(20 14 16 / .2) 40%,transparent 55%)}
-.hero-left .hero-copy{grid-column:2}
+:is(.hero,.page-hero,.enroll-hero) .lead{max-width:33rem;color:var(--on-stage)}
+.hero-photo,.page-hero-image{position:relative;z-index:3;margin-top:clamp(84px,8vw,112px);margin-bottom:calc(-1 * var(--hang))}
+:is(.hero-photo,.page-hero-image)>img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:var(--focus-point,50% 50%)}
+.hero{align-items:end}
+.hero-left{grid-template-columns:minmax(0,min(48%,640px)) minmax(0,1fr)}
+.hero-left .hero-photo{grid-area:1/1}
+.hero-left .hero-copy{grid-area:1/2}
+/* The band under a hanging photo makes room for it */
+main>:is(.hero:not(.has-bill),.page-hero.with-photo)+:is(section,article){padding-top:calc(var(--band-y) + var(--hang))}
 
-/* ---------- Two doors: Academy and Consulting ---------- */
-.path-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3vw,40px)}
-.path-card{display:flex;flex-direction:column;align-items:flex-start}
-.path-photo{width:100%;height:clamp(240px,33vw,440px);margin-bottom:var(--space-5);overflow:hidden;background:var(--surface-2)}
-.path-photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%);transition:transform 900ms var(--ease-out)}
-.path-card:hover img{transform:scale(1.025)}
-.path-card h3{font-size:clamp(1.8rem,1.3rem + 1.7vw,2.7rem)}
-.path-card p{max-width:34rem;margin:var(--space-3) 0 var(--space-4);color:var(--text-muted)}
-.path-card b{margin-top:auto;padding-bottom:3px;border-bottom:2px solid var(--accent);color:var(--accent);font-size:var(--fs-16)}
-.path-card.is-consulting b{border-color:var(--teal-600);color:var(--teal-600)}
+/* The bill: name a discipline, see it (assets/playbill.js) */
+.has-bill .hero-copy{padding-bottom:0}
+.has-bill .hero-photo{margin-bottom:0}
+.has-bill .hero-photo>img:not(:first-child){position:absolute;inset:0;height:100%}
+.hero-photo>img.is-entering{clip-path:inset(0 50%)}
+.has-bill .hero-photo>img{transition:clip-path 520ms var(--ease-out)}
+.bill{grid-column:1/-1;padding-block:var(--space-5) clamp(28px,3vw,44px);border-top:1px solid var(--stage-rule)}
+.bill ul{display:flex;flex-wrap:wrap;gap:2px clamp(20px,2.2vw,34px);list-style:none}
+.bill li a{display:block;padding:6px 0;color:var(--stage-dim);font:450 clamp(1.5rem,1.1rem + 1.25vw,2.3rem)/1.15 var(--font-display);letter-spacing:-.02em;transition:color var(--dur-1) linear}
+.bill li a:is(.is-on,:hover,:focus-visible){color:var(--white)}
+.bill-also{margin-top:var(--space-3);color:var(--on-stage);font-size:var(--fs-16)}
+.bill-also a{color:var(--white);text-decoration:underline;text-decoration-color:var(--gold-300);text-underline-offset:4px}
+/* On the field the main action is white; the header keeps the red one */
+:is(.hero,.page-hero,.enroll-hero,.cta-panel,.contact) .btn.red,.enroll-hero .btn{background:var(--white);color:var(--ink-900)}
+:is(.hero,.page-hero,.enroll-hero,.cta-panel,.contact) .btn.red:hover,.enroll-hero .btn:hover{background:var(--gold-200);color:var(--ink-900)}
 
-/* ---------- Playbill: name a discipline, see it (assets/playbill.js) ---------- */
-.playbill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start;background:var(--surface-inverse);color:var(--text-inverse)}
-.playbill-stage{position:sticky;top:calc(var(--header-h) + 32px);height:min(640px,calc(100svh - var(--header-h) - 64px));margin-left:calc(-1 * var(--bleed-vw));overflow:hidden;background:#000}
-.playbill-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%);transition:opacity 420ms var(--ease-out)}
-.playbill-stage img.is-entering{opacity:0}
-.playbill-copy>p{margin-top:var(--space-4);color:var(--text-inverse-muted)}
-.playbill-list h3{margin:var(--space-7) 0 var(--space-2);color:var(--highlight-soft);font:600 var(--fs-18)/1.4 var(--font-body);letter-spacing:0}
-.playbill-list ul{list-style:none}
-.playbill-list li{border-top:1px solid rgb(255 255 255 / .14)}
-.playbill-list a{display:block;padding:10px 0 12px;color:#A99E99;font:450 clamp(1.9rem,1.3rem + 1.7vw,2.9rem)/1.08 var(--font-display);letter-spacing:-.02em;transition:color var(--dur-2) linear}
-.playbill-list a:is(.is-on,:hover){color:var(--white)}
-.playbill-copy>.playbill-also{margin-top:var(--space-7)}
-.playbill-also a{color:var(--text-inverse);text-decoration:underline;text-decoration-color:var(--highlight);text-underline-offset:4px}
+/* ---------- Two doors: Academy on white, Consulting on its own ivory ---------- */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+main>section.doors{padding-bottom:0}
+.doors-title{grid-column:1/-1;margin-bottom:clamp(36px,4vw,56px)}
+.door{display:flex;flex-direction:column;align-items:flex-start;padding:0 clamp(28px,4vw,64px) var(--band-y) 0}
+.door.is-consulting{margin-right:calc(-1 * var(--bleed-vw));padding:0 var(--bleed-vw) var(--band-y) clamp(28px,4vw,64px);background:#F3F1EC}
+.door-photo{width:100%;height:clamp(230px,28vw,380px);margin-bottom:var(--space-6);overflow:hidden}
+.door.is-consulting .door-photo{margin-left:calc(-1 * clamp(28px,4vw,64px));width:calc(100% + clamp(28px,4vw,64px))}
+.door-photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%)}
+.door h3{font-size:clamp(1.9rem,1.3rem + 1.9vw,2.9rem)}
+.door h3 a:hover{color:var(--accent)}
+.door.is-consulting h3 a:hover{color:var(--teal-700)}
+.door>p{max-width:34rem;margin:var(--space-3) 0 var(--space-5);color:var(--text-muted)}
+.door .row-links,.door ul{width:100%}
+.door ul{list-style:none;border-bottom:1px solid #D5D0C5}
+.door li{padding:12px 0;border-top:1px solid #D5D0C5;font-size:var(--fs-16);font-weight:600}
+.door .door-note{margin-top:var(--space-4);font-size:var(--fs-16)}
+.door .btn{margin-top:auto}
+.door ul+.btn{margin-top:var(--space-6)}
+.door .btn.dark{background:var(--teal-700)}
 
 /* Her ribbon passes behind the photographs, never over a face */
-.playbill-stage,.consulting-photo,.huella-photo,.vida-events>img,.areas-photo,.path-photo,.class-photo{z-index:2}
-:is(.vida-events>img,.areas-photo,.path-photo,.class-photo){position:relative}
+.huella-photo,.vida-events>img,.areas-photo,.door-photo,.class-photo{position:relative;z-index:2}
 
 /* ---------- Ruled rows that are links (campuses, areas) ---------- */
 .row-links{border-bottom:1px solid var(--border-strong)}
 .row-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px var(--space-5);padding:22px 0 24px;border-top:1px solid var(--border-strong);transition:color var(--dur-1) linear,border-color var(--dur-1) linear}
-.row-links :is(h2,h3){font-size:clamp(1.6rem,1.2rem + 1.5vw,2.4rem)}
+.row-links :is(h2,h3,b){font-size:clamp(1.6rem,1.2rem + 1.5vw,2.4rem)}
+.row-links b{font-family:var(--font-display);font-weight:500;line-height:1.15;letter-spacing:-.02em}
 .row-links span{color:var(--accent);font-weight:700;font-size:var(--fs-16)}
 .row-links p{grid-column:1/-1;margin:0;color:var(--text-muted)}
 .row-links a:hover{color:var(--accent);border-color:var(--accent)}
 .campus-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .campus-band p{margin-top:var(--space-5);color:var(--text-muted)}
 
-/* ---------- Photo bands: picture runs to the edge of the window ---------- */
-.section.consulting,.huella,.areas,.vida-events{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
-main>section:is(.section.consulting,.huella,.vida-events){padding-block:0}
-.consulting-photo,.huella-photo,.vida-events>img{align-self:stretch;min-height:clamp(440px,46vw,680px)}
-.consulting-photo,.vida-events>img{margin-left:calc(-1 * var(--bleed-vw))}
-.huella-photo{margin-right:calc(-1 * var(--bleed-vw))}
-:is(.consulting-photo,.huella-photo){position:relative}
-:is(.consulting-photo,.huella-photo)>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%)}
-.section.consulting{background:#F3F1EC}
-.consulting-copy,.huella>div:first-child,.ve-copy{padding-block:var(--band-y)}
-.consulting-copy p{margin-top:var(--space-5);color:var(--text-muted)}
-.consulting-copy ul{list-style:none;margin:var(--space-6) 0 var(--space-7);border-top:1px solid #D5D0C5}
-.consulting-copy li{padding:13px 0;border-bottom:1px solid #D5D0C5;font-weight:600;font-size:var(--fs-16)}
-.consulting-copy .btn.dark{background:var(--teal-700)}
-.huella h2{color:var(--white);font-size:var(--fs-h1)}
-.huella p{margin:var(--space-5) 0 var(--space-6)}
+/* ---------- The house: night bands where one photo is lit ---------- */
+.huella,.areas,.vida-events{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.huella-photo{justify-self:end;width:100%;max-width:560px}
+.huella-photo img,.vida-events>img{width:100%;aspect-ratio:1;object-fit:cover;object-position:var(--focus-point,50% 50%)}
+.huella h2{color:var(--white);font-size:var(--fs-display);line-height:.98}
+.huella p{max-width:32rem;margin:var(--space-5) 0 var(--space-6);font-size:var(--fs-20)}
 
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,96px);background:var(--surface-2)}
-.contact p{max-width:34rem;margin-top:var(--space-5);color:var(--text-muted)}
+/* The closing field: the curtain again */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,96px)}
+.contact p{max-width:34rem;margin-top:var(--space-5);color:var(--on-stage)}
 .contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-5)}
-.contact-links>a:not(.btn){padding-bottom:6px;border-bottom:2px solid var(--border-strong);font:500 var(--fs-h4)/1.3 var(--font-display);transition:border-color var(--dur-1) linear,color var(--dur-1) linear}
-.contact-links>a:not(.btn):hover{color:var(--accent);border-color:var(--accent)}
+.contact-links>a:not(.btn){padding-bottom:6px;border-bottom:2px solid var(--stage-rule);font:500 var(--fs-h4)/1.3 var(--font-display);transition:border-color var(--dur-1) linear}
+.contact-links>a:not(.btn):hover{border-color:var(--white)}
 
 /* ---------- Dancer (anchored to the hero photo's lower-left corner) ---------- */
 /* Line art: the dancer and her ribbon (assets/lines.js) */
@@ -464,30 +482,27 @@ main:has(>.vida-ribbon){position:relative}
   16%,32%,48%,64%,80%{transform:rotate(3deg) translateY(-1%)}
 }
 .consulting-site .dancer{display:none}
-/* The page figure stands on the front edge of the hero, in her own disc; the ribbon leaves from her feet. */
-.dancer{pointer-events:none}
-.dancer:not(.in-orb){display:none}
-.dancer.in-orb{position:absolute;z-index:4;right:var(--bleed-vw);bottom:-52px;width:clamp(88px,8vw,116px);aspect-ratio:1;border-radius:50%;background:var(--white);box-shadow:0 0 0 1px var(--border)}
-.hero-left .dancer.in-orb{right:auto;left:var(--bleed-vw)}
-.dancer.in-orb svg{position:absolute;inset:9% 10%;width:80%;height:82%;overflow:visible}
+/* The page figure stands on the top edge of the opening photo; the ribbon leaves from her feet. */
+.dancer{display:none;pointer-events:none}
+.dancer.on-frame{display:block;position:absolute;z-index:4;right:4%;bottom:calc(100% - 6px);width:clamp(66px,7.4vw,104px);aspect-ratio:400/500}
+.hero-left .dancer.on-frame{right:auto;left:4%}
+.dancer svg{display:block;width:100%;height:100%;overflow:visible}
+:is(.hero,.page-hero:not(.on-white),.enroll-hero) .vl path{stroke:var(--white)}
+:is(.hero,.page-hero:not(.on-white),.enroll-hero) .vl path.g{stroke:var(--gold-300)}
+.enroll-hero .dancer.on-frame{right:var(--bleed-vw);bottom:0;width:clamp(110px,16vw,220px)}
 
 /* =========================================================================
    Interior pages
    ========================================================================= */
-.page-hero{position:relative;display:grid;align-items:center;background:var(--surface-inverse);color:var(--text-inverse)}
 .page-hero h1{max-width:15ch}
-.page-hero .lead{color:var(--text-inverse-muted)}
-.page-hero.with-photo{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);min-height:clamp(440px,42vw,620px);padding-block:clamp(56px,6vw,88px)}
-.page-hero-image{position:absolute;inset:0 0 0 50%}
-.page-hero-image img{width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%)}
 .photo-credit{position:absolute;left:12px;bottom:10px;padding:4px 10px;background:rgb(20 14 16 / .78);color:var(--white);font-size:var(--fs-14);line-height:1.4}
 
 /* Studio photo on pure white: the page itself is the backdrop */
 .page-hero.on-white{display:block;background:var(--white);color:var(--text);padding-block:clamp(56px,6vw,88px) 0}
 .page-hero.on-white h1{max-width:none}
 .page-hero.on-white .lead{color:var(--text-muted)}
-.page-hero.on-white .page-hero-image{position:relative;inset:auto;max-width:1000px;margin:clamp(16px,2vw,32px) auto 0}
-.page-hero.on-white .page-hero-image img{height:auto;filter:brightness(1.05);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.page-hero.on-white .page-hero-image{max-width:1000px;margin:clamp(16px,2vw,32px) auto 0}
+.page-hero.on-white .page-hero-image img{height:auto;aspect-ratio:auto;filter:brightness(1.05);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 
 :where(.page-section){background:var(--bg)}
 .page-section>h2{margin-bottom:var(--space-6)}
@@ -519,17 +534,9 @@ a.service-card:hover{border-color:var(--accent);color:var(--accent)}
 :is(.band-dark,.band-wine) .tile p{color:var(--text-inverse-muted)}
 
 /* Closing call: the curtain */
-.cta-panel{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6) clamp(32px,6vw,96px);flex-wrap:wrap;background:var(--accent);color:var(--white)}
+.cta-panel{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6) clamp(32px,6vw,96px);flex-wrap:wrap}
 .cta-panel>div{max-width:44rem}
-.cta-panel h2{color:var(--white)}
-.cta-panel p{margin-top:var(--space-4);color:rgb(255 255 255 / .9)}
-.cta-panel .btn.red{background:var(--white);color:var(--ink-900)}
-.cta-panel .btn.red:hover{background:var(--gold-200)}
-.cta-panel.is-light{background:var(--surface-2);color:var(--text)}
-.cta-panel.is-light h2{color:var(--text)}
-.cta-panel.is-light p{color:var(--text-muted)}
-.cta-panel.is-light .btn.red{background:var(--accent);color:var(--on-accent)}
-.cta-panel.is-light .btn.red:hover{background:var(--accent-strong)}
+.cta-panel p{margin-top:var(--space-4);color:var(--on-stage)}
 
 /* Area list / long service rows */
 .program-list article,.service-long article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);padding:clamp(28px,3.4vw,44px) 0;border-top:1px solid var(--border-strong)}
@@ -547,14 +554,14 @@ a.service-card:hover{border-color:var(--accent);color:var(--accent)}
 .class-photo{height:clamp(220px,31vw,420px);overflow:hidden;background:var(--surface-2)}
 .class-item.s4 .class-photo{height:clamp(220px,29vw,390px)}
 .class-photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%)}
-.class-item h4{margin:var(--space-4) 0 var(--space-1);font-size:clamp(1.4rem,1.2rem + .7vw,1.8rem)}
+.class-item h3{margin:var(--space-4) 0 var(--space-1);font-size:clamp(1.4rem,1.2rem + .7vw,1.8rem)}
 .class-item p{margin:0;color:var(--text-muted)}
 .class-item small{display:block;margin-top:var(--space-1);color:var(--text-muted);font-size:var(--fs-14)}
 .class-item.is-type{display:flex;flex-direction:column;justify-content:flex-end;align-self:start;height:clamp(220px,29vw,390px);padding:clamp(20px,2.4vw,32px);background:var(--accent);color:var(--white)}
-.class-item.is-type h4{font-size:clamp(2.6rem,1.8rem + 3vw,4.4rem);line-height:.95}
+.class-item.is-type h3{font-size:clamp(2.6rem,1.8rem + 3vw,4.4rem);line-height:.95}
 .class-item.is-type p{margin-top:var(--space-3);color:var(--white)}
-.class-item:target h4{color:var(--accent)}
-.class-item.is-type:target h4{color:var(--gold-200)}
+.class-item:target h3{color:var(--accent)}
+.class-item.is-type:target h3{color:var(--gold-200)}
 
 /* Blog */
 .blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,48px) clamp(20px,2.4vw,36px)}
@@ -583,7 +590,6 @@ main>article.article-body{max-width:none;padding-block:var(--band-y);background:
 .founder p{color:var(--text-muted)}
 
 /* Events band */
-.vida-events>img{width:calc(100% + var(--bleed-vw));max-width:none;height:100%;object-fit:cover;object-position:var(--focus-point,50% 50%)}
 .ve-copy h2{margin-bottom:var(--space-5);color:var(--white)}
 .ve-copy .actions{margin-top:var(--space-6)}
 
@@ -706,30 +712,30 @@ main.store-page>section{padding:0}
 .consulting-site{--r-sm:0;--r-md:0;--r-lg:0;--band-y:clamp(88px,10vw,152px)}
 .consulting-site main :is(h1,h2,h3){font-weight:400}
 .consulting-site .header{background:var(--bg)}
-.consulting-site .page-hero{background:var(--bg);color:var(--text)}
-.consulting-site .page-hero h1{max-width:13ch;font-size:clamp(2.7rem,1.6rem + 3.5vw,4.9rem);line-height:1.02;letter-spacing:-.03em}
-.consulting-site .page-hero:not(.with-photo) h1{max-width:18ch}
-.consulting-site .page-hero .lead{max-width:33rem;color:var(--text-muted)}
-.consulting-site .page-hero.with-photo{min-height:clamp(480px,46vw,700px)}
+.consulting-site main>.page-hero:not(.with-photo){padding-block:clamp(72px,9vw,136px)}
+.consulting-site .page-hero h1{max-width:15ch;font-size:clamp(2.6rem,1.5rem + 3.3vw,4.6rem);line-height:1.02;letter-spacing:-.03em}
+.consulting-site .page-hero:not(.with-photo) h1{max-width:17ch;font-size:clamp(2.7rem,1.2rem + 5vw,6rem);line-height:1}
 .consulting-site .btn{border-radius:0}
 .consulting-site .btn.dark{background:var(--surface-inverse)}
 .consulting-site main>section:is(.band-dark,.band-wine){background:var(--surface-inverse)}
 .consulting-site .cta-panel{background:var(--surface-2);color:var(--text)}
-.consulting-site .cta-panel h2{color:var(--text)}
 .consulting-site .cta-panel p{color:var(--text-muted)}
 .consulting-site .cta-panel .btn.red{background:var(--accent);color:var(--on-accent)}
-.consulting-site .cta-panel .btn.red:hover{background:var(--accent-strong)}
-main>section.credentials{padding-block:clamp(40px,5vw,64px);background:var(--surface-inverse);color:var(--text-inverse)}
+.consulting-site .cta-panel .btn.red:hover{background:var(--accent-strong);color:var(--on-accent)}
+main>section.credentials{padding-block:0 clamp(48px,6vw,88px);background:var(--surface-inverse);color:var(--text-inverse)}
 /* Neighbouring ivory sections read as one passage, not two bands with a hole between them */
 .consulting-site main>section:not(.page-hero,.credentials,.band-dark,.band-wine,.tinted,.cta-panel)+.page-section:not(.band-dark,.band-wine,.tinted,.cta-panel){padding-top:0}
-.cred-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6) clamp(24px,3vw,48px);margin:0}
+.lesson{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.lesson-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:var(--focus-point,50% 50%)}
+.lesson p{margin:var(--space-5) 0 var(--space-6);color:var(--text-muted);font-size:var(--fs-20)}
+.cred-list{border-top:1px solid rgb(255 255 255 / .2);padding-top:var(--space-6);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6) clamp(24px,3vw,48px);margin:0}
 .cred-list dt{color:var(--highlight-soft);font:400 clamp(2rem,1.5rem + 1.6vw,3rem)/1 var(--font-display);letter-spacing:-.025em;font-variant-numeric:lining-nums;white-space:nowrap}
 .cred-list dd{max-width:26ch;margin:var(--space-3) 0 0;color:var(--text-inverse-muted);font-size:var(--fs-16);line-height:1.5}
 .cred-list dd a{color:var(--white);text-decoration:underline;text-decoration-color:var(--highlight);text-underline-offset:4px}
 
 /* =========================================================================
    Motion. Three moments, each with a job; everything else holds still.
-   1. House lights: the hero photo comes up from dark once, on load.
+   1. The curtain: the opening photo parts from its centre once, on load.
    2. The logo dancer, the page figure and her ribbon (assets/lines.js).
    3. The page turn: a short cross-fade between pages, header in place.
    ========================================================================= */
@@ -738,8 +744,8 @@ main>section.credentials{padding-block:clamp(40px,5vw,64px);background:var(--sur
   ::view-transition-old(root),::view-transition-new(root){animation-duration:220ms}
   .header{view-transition-name:site-header}
   .utility-bar{view-transition-name:site-utility}
-  .hero-photo::after{content:"";position:absolute;inset:0;background:var(--surface-inverse);opacity:0;pointer-events:none;animation:vida-lights 1100ms var(--ease-out)}
-  @keyframes vida-lights{from{opacity:.72}}
+  :is(.hero-photo,.page-hero-image)>img:first-child{animation:vida-curtain 900ms cubic-bezier(.6,0,.15,1) backwards}
+  @keyframes vida-curtain{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
   .vl path{stroke-dasharray:1;stroke-dashoffset:1;animation:vida-draw 1.6s var(--ease-out) forwards;animation-delay:calc(var(--i,0) * 110ms + 250ms)}
   @keyframes vida-draw{to{stroke-dashoffset:0}}
 }
@@ -752,30 +758,28 @@ main>section.credentials{padding-block:clamp(40px,5vw,64px);background:var(--sur
   .footer-inner{grid-template-columns:repeat(3,minmax(0,1fr))}
   .footer-brand-info{grid-column:1/-1}
 }
+/* Laptop screens: the disciplines stay in the first view */
+@media (min-width:901px) and (max-height:840px){
+  .has-bill h1{font-size:clamp(3rem,1.4rem + 4vw,4.6rem)}
+  main>section.has-bill{padding-top:28px;row-gap:var(--space-5)}
+  .has-bill .hero-photo{width:min(100%,63vh);margin-top:88px;justify-self:end}
+  .has-bill .actions{margin-top:var(--space-5)}
+  .has-bill .bill{padding-block:var(--space-4) var(--space-5)}
+}
 @media (max-width:900px){
-  .hero,.page-hero.with-photo,.section.consulting,.split-copy,.vida-events,.founder,.contact,.campus-band,.huella,.areas,.playbill{grid-template-columns:minmax(0,1fr)}
-  /* Photo first, full width; copy on the dark house below it */
-  .hero{min-height:0;gap:0}
-  main>section.hero,main>section.page-hero.with-photo{padding-block:0 clamp(48px,10vw,72px)}
-  .hero-photo,.hero-left .hero-photo,.page-hero-image{position:relative;inset:auto;order:-1;height:clamp(230px,62vw,520px);margin-inline:calc(-1 * var(--bleed-vw))}
-  .hero-photo::before,.hero-left .hero-photo::before{background:linear-gradient(0deg,var(--surface-inverse) 0%,transparent 34%)}
-  .hero-copy{padding-top:var(--space-6)}
-  .hero-left .hero-copy{grid-column:1}
-  .page-hero.with-photo{min-height:0;gap:var(--space-6)}
-  .page-hero.on-white .page-hero-image{height:auto;margin:var(--space-5) calc(-1 * var(--bleed-vw)) 0}
+  .hero,.page-hero.with-photo,.doors,.split-copy,.vida-events,.founder,.contact,.campus-band,.huella,.areas,.lesson{grid-template-columns:minmax(0,1fr)}
+  /* Words and action first, then the photo */
+  .hero,.page-hero.with-photo{gap:0}
+  .hero-left :is(.hero-photo,.hero-copy){grid-area:auto}
   .hero h1,.page-hero h1,.split-copy h2{max-width:none}
-  .dancer.in-orb,.hero-left .dancer.in-orb{left:auto;right:var(--bleed-vw);bottom:-26px;width:76px}
-  .page-hero.on-white .dancer.in-orb{bottom:-38px}
-  .path-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-7)}
-  .path-photo{height:clamp(220px,58vw,460px)}
-  /* Playbill on touch: the photo stays put while the names scroll past it */
-  main>section.playbill{padding-top:0}
-  .playbill{gap:0}
-  .playbill-stage{z-index:2;top:var(--header-h);height:clamp(210px,58vw,420px);margin-inline:calc(-1 * var(--bleed-vw))}
-  .playbill-copy{padding-top:var(--space-7)}
-  main>section:is(.section.consulting,.huella,.vida-events){padding-block:0 var(--band-y)}
-  .consulting-photo,.huella-photo,.vida-events>img{order:-1;width:calc(100% + 2 * var(--bleed-vw));max-width:none;min-height:0;height:clamp(230px,62vw,520px);margin-inline:calc(-1 * var(--bleed-vw))}
-  .consulting-copy,.huella>div:first-child,.ve-copy{padding-block:0}
+  .hero-copy,.page-hero.with-photo>div:first-of-type:not(.dancer){padding-bottom:0}
+  .hero-photo,.page-hero-image{margin-top:92px}
+  .bill{margin-top:var(--space-5);border-top:0;padding-top:0}
+  .bill li a{padding:8px 0}
+  .door{padding:0 0 var(--space-8)}
+  .door.is-consulting{margin-inline:calc(-1 * var(--bleed-vw));padding:0 var(--bleed-vw) var(--band-y)}
+  .door.is-consulting .door-photo{width:calc(100% + 2 * var(--bleed-vw));margin-left:calc(-1 * var(--bleed-vw))}
+  .huella-photo{justify-self:start}
   .tile-grid.three,.service-grid,.contact-layout,.blog-grid,.cred-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .program-list article,.service-long article{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
   .page-section:has(.schedule-wrap){grid-template-columns:minmax(0,1fr)}

@@ -8,6 +8,9 @@
 // 7. Heroes show a real photo, never an empty slot.
 // 8. No all-caps eyebrow labels, decorative numbers or internal notes in visitor copy.
 // 9. EN and ES twins have the same sections in the same order.
+// 10. A page never shows the same photo twice.
+// 11. Headings never skip a level.
+// 12. The home hero lets a family pick a discipline (links into Programs), not just read about it.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -46,6 +49,13 @@ for (const file of walk(ROOT)) {
     if (!/\swidth="\d+"/.test(m[0]) || !/\sheight="\d+"/.test(m[0]) || !/\salt="/.test(m[0])) failures.push(`${rel}: image without width, height or alt: ${src}`);
   }
   for (const m of html.matchAll(/data-photo-src="(\/[^"]+)"/g)) if (!fs.existsSync(path.join(ROOT, m[1]))) failures.push(`${rel}: missing image ${m[1]}`);
+  const shown = [...html.matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/full\/[^"]+)"/g)].map((m) => m[1]);
+  for (const src of new Set(shown.filter((v, i) => shown.indexOf(v) !== i))) failures.push(`${rel}: photo shown twice: ${src}`);
+  if (html.includes("<main")) {
+    const levels = [...html.slice(html.indexOf("<main")).matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
+    levels.forEach((n, i) => { if (i && n > levels[i - 1] + 1) failures.push(`${rel}: heading jumps from h${levels[i - 1]} to h${n}`); });
+  }
+  if (/^(es\/)?index\.html$/.test(rel) && (html.match(/<section class="hero[\s\S]*?<\/section>/) || [""])[0].split("data-photo-src=").length < 10) failures.push(`${rel}: hero without the discipline links`);
   if (/data-photo="[a-z-]*hero"/.test(html)) failures.push(`${rel}: hero without a photo`);
   if (/class="eyebrow"/.test(html)) failures.push(`${rel}: eyebrow label`);
   if (/<(?:span|i)>0\d(?: ·[^<]*)?<\/(?:span|i)>/.test(html)) failures.push(`${rel}: decorative number`);

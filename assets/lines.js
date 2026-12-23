@@ -102,18 +102,11 @@
     const name = PAGE_FIG[pageKey] || FIG_NAMES[hash % FIG_NAMES.length];
     document.querySelectorAll(".dancer").forEach((spot) => {
       spot.replaceChildren(figureSvg(name));
-      // The figure stands in her own disc at the front edge of the hero.
+      // She stands on the top edge of the opening photo. On Programs the two dancers on white are the figure.
+      if (spot.closest(".on-white")) return;
       const frame = spot.parentElement && spot.parentElement.querySelector(":scope > .hero-photo, :scope > .page-hero-image");
-      if (frame) {
-        // In the DOM she stays inside the photo box on phones and at the hero's front edge on wide screens.
-        const wide = window.matchMedia("(min-width: 901px)");
-        const home = spot.parentElement;
-        const place = () => (wide.matches ? home : frame).append(spot);
-        place();
-        wide.addEventListener("change", place);
-        cleanups.push(() => wide.removeEventListener("change", place));
-        spot.classList.add("in-orb");
-      } else if (spot.closest(".enroll-hero")) spot.classList.add("in-orb");
+      if (frame) frame.append(spot);
+      if (frame || spot.closest(".enroll-hero")) spot.classList.add("on-frame");
     });
   }
 
@@ -373,9 +366,8 @@
       let y = first.offsetTop + first.offsetHeight * 0.18;
       let d = `M${xs[side] - amp * 2} ${y - 30} C${xs[side]} ${y - 20} ${xs[side]} ${y - 10} ${xs[side]} ${y}`;
       let rest = sections.slice(1);
-      // When a figure dances in the hero orb, the ribbon is hers: it leaves her feet, falls through the
-      // quiet gap beside the photo and crosses into the page margin under the hero.
-      const fig = first.querySelector(".dancer.in-orb svg");
+      // The ribbon is hers: it leaves her feet along the top of the photo, then falls down the page margin.
+      const fig = first.classList.contains("enroll-hero") ? null : first.querySelector(".dancer.on-frame svg");
       if (fig && sections[1]) {
         const mr = main.getBoundingClientRect();
         const fr = fig.getBoundingClientRect();
@@ -383,7 +375,7 @@
         const fy = fr.top - mr.top + fr.height * 0.86;
         side = fx < W / 2 ? 0 : 1;
         const nx = xs[side];
-        d = `M${fx.toFixed(1)} ${fy.toFixed(1)} C${fx} ${fy + 56} ${nx} ${fy + 24} ${nx} ${fy + 130}`;
+        d = `M${fx.toFixed(1)} ${fy.toFixed(1)} C${(fx + nx) / 2} ${fy + 10} ${nx} ${fy - 6} ${nx} ${fy + 130}`;
         y = fy + 130;
         rest = sections.slice(2);
       }

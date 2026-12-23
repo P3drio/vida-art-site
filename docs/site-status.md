@@ -8,7 +8,7 @@ Every page: utility bar (VIDA Art Academy | VIDA Art Consulting, phone, EN|ES), 
 Enrollment: `/enrollment/`, `/es/inscripcion/` (4 steps, link out to Studio Pro, no forms).
 
 ## Redesign and checks (2026-12-23)
-- VIDA's own stage photos carry the heroes; 16 GoDaddy hotlinks replaced with local files; direction and motion rules are in `CLAUDE.md`, photos in `docs/photo-plan.md`.
+- VIDA's own stage photos hang in every Academy opening; 16 GoDaddy hotlinks replaced with local files; direction and motion rules are in `CLAUDE.md`, photos in `docs/photo-plan.md`.
 - axe (WCAG 2.0, 2.1 and 2.2 A/AA) on all 44 pages at 375 and 1440 px: 0 violations. No console errors, missing files or horizontal overflow. Text over photos still needs a person's eye: axe cannot measure it.
 - Guardrails: `node scripts/check-site.js`, `node scripts/check-redirects.js`, `node --test tests/*.test.js`.
 

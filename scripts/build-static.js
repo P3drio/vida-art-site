@@ -4,7 +4,7 @@ const { pairs } = require("./routes");
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "dist");
-const SKIP = new Set([".git", ".vercel", "node_modules", "dist"]);
+const SKIP = new Set([".git", ".vercel", "node_modules", "dist", "docs", "tests"]);
 
 function copyTree(source, target) {
   fs.mkdirSync(target, { recursive: true });
