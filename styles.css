@@ -473,7 +473,7 @@ a.service-card:hover{border-color:var(--accent);color:var(--accent)}
 .class-item p{margin:0;color:var(--text-muted)}
 .class-item small{display:block;margin-top:var(--space-1);color:var(--text-muted);font-size:var(--fs-14)}
 .class-item.is-type{display:flex;flex-direction:column;justify-content:flex-end;align-self:start;height:clamp(220px,29vw,390px);padding:clamp(20px,2.4vw,32px);background:var(--accent);color:var(--white)}
-.class-item.is-type h3{font-size:clamp(2.6rem,1.8rem + 3vw,4.4rem);line-height:.95}
+.class-item.is-type h3{font-size:clamp(2.6rem,1.8rem + 3vw,4.4rem);overflow-wrap:anywhere;line-height:.95}
 .class-item.is-type p{margin-top:var(--space-3);color:var(--white)}
 .class-item:target h3{color:var(--accent)}
 .class-item.is-type:target h3{color:var(--gold-200)}
