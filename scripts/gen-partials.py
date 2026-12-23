@@ -69,7 +69,7 @@ AREAS = {
     "consulting": {
         "home": ("/es/consulting/", "/consulting/"),
         "brand": (
-            '<img src="/brand/logo/vida-logo-consulting-on-light.webp" width="149" height="56" '
+            '<img src="/brand/logo/vida-logo-consulting-ink.webp" width="151" height="56" '
             'alt="VIDA Art Consulting" decoding="async">'
         ),
         "footer_logo": ("/brand/logo/vida-logo-consulting-on-dark.webp", "VIDA Art Consulting"),
@@ -153,8 +153,7 @@ def header(area):
 </div>
 </header>
 <script src="/assets/nav.js" defer></script>
-<script src="/assets/reveal.js" defer></script>
-<script src="/assets/fx.js" defer></script>
+<script src="/assets/lines.js" defer></script>
 """
 
 

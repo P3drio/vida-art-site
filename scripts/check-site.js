@@ -3,6 +3,16 @@
 // 2. Every page with a skip link has its #main target.
 // 3. Photo placeholders are decorative and name their slot in docs/photo-plan.md.
 // 4. Class cards never repeat their heading inside the image area.
+// 5. No image loads from GoDaddy (img1.wsimg.com): it breaks when the domain moves.
+// 6. Every local image a page uses exists, and has width, height and alt.
+// 7. Heroes show a real photo, never an empty slot.
+// 8. No all-caps eyebrow labels, decorative numbers or internal notes in visitor copy.
+// 9. EN and ES twins have the same sections in the same order.
+// 10. A page never shows the same photo twice.
+// 11. Headings never skip a level.
+// 12. The home hero lets a family pick a discipline (links into Programs), not just read about it.
+// 13. The logo is a still image: no script or animation touches it (Pedro, 2026-12-23).
+// 14. Pages that sell something end with a next step (a button in <main>).
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -34,8 +44,39 @@ for (const file of walk(ROOT)) {
     if (!slot) failures.push(`${rel}: photo placeholder without data-photo slot`);
     else if (!plan.includes("`" + slot[1] + "`")) failures.push(`${rel}: slot ${slot[1]} missing from docs/photo-plan.md`);
   }
+  if (/wsimg\.com/.test(html)) failures.push(`${rel}: image hotlinked from GoDaddy`);
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+    const src = (m[0].match(/\ssrc="(\/[^"]+)"/) || [])[1];
+    if (src && !fs.existsSync(path.join(ROOT, src))) failures.push(`${rel}: missing image ${src}`);
+    if (!/\swidth="\d+"/.test(m[0]) || !/\sheight="\d+"/.test(m[0]) || !/\salt="/.test(m[0])) failures.push(`${rel}: image without width, height or alt: ${src}`);
+  }
+  for (const m of html.matchAll(/data-photo-src="(\/[^"]+)"/g)) if (!fs.existsSync(path.join(ROOT, m[1]))) failures.push(`${rel}: missing image ${m[1]}`);
+  const shown = [...html.matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/full\/[^"]+)"/g)].map((m) => m[1]);
+  for (const src of new Set(shown.filter((v, i) => shown.indexOf(v) !== i))) failures.push(`${rel}: photo shown twice: ${src}`);
+  if (html.includes("<main")) {
+    const levels = [...html.slice(html.indexOf("<main")).matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
+    levels.forEach((n, i) => { if (i && n > levels[i - 1] + 1) failures.push(`${rel}: heading jumps from h${levels[i - 1]} to h${n}`); });
+  }
+  if (/^(es\/)?index\.html$/.test(rel) && (html.match(/<section class="hero[\s\S]*?<\/section>/) || [""])[0].split("data-photo-src=").length < 10) failures.push(`${rel}: hero without the discipline links`);
+  if (/data-photo="[a-z-]*hero"/.test(html)) failures.push(`${rel}: hero without a photo`);
+  if (/class="eyebrow"/.test(html)) failures.push(`${rel}: eyebrow label`);
+  if (/<(?:span|i)>0\d(?: ·[^<]*)?<\/(?:span|i)>/.test(html)) failures.push(`${rel}: decorative number`);
+  if (/To be published|Por publicar|prepared for VIDA|once approved by VIDA|unverified addresses|preparados? para/i.test(html)) failures.push(`${rel}: internal note in visitor copy`);
   if (/class="card-ph"[^>]*>\s*<span>/.test(html)) failures.push(`${rel}: class card repeats its title in the image area`);
 }
+
+for (const f of fs.readdirSync(path.join(ROOT, "assets")).filter((n) => n.endsWith(".js"))) if (/brand-logo|vida-logo|dancer-sprite/.test(fs.readFileSync(path.join(ROOT, "assets", f), "utf8"))) failures.push(`assets/${f}: script touches the logo`);
+if (/live-logo|\.lg-|vida-perf/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8"))) failures.push("styles.css: animated logo styles");
+
+const { pairs } = require("./routes");
+for (const en of ["/about/", "/academy/", "/academy/programs/", "/academy/campuses/", "/academy/events/", "/consulting/", "/consulting/services/", "/consulting/approach/", "/consulting/about/", "/consulting/la-huella/"]) {
+  for (const url of pairs.find((p) => p[1] === en)) if (!/<main[\s\S]*class="btn[\s\S]*<\/main>/.test(fs.readFileSync(path.join(ROOT, url, "index.html"), "utf8"))) failures.push(`${url}: ends without a next step`);
+}
+const outline = (url) => {
+  const main = (fs.readFileSync(path.join(ROOT, url, "index.html"), "utf8").match(/<main[\s\S]*<\/main>/) || [""])[0];
+  return [...main.matchAll(/<(section|article|h1|h2|h3)\b(?:[^>]*?\sclass="([^"]*)")?/g)].map((m) => m[1] + "." + (m[2] || "")).join(" ");
+};
+for (const [es, en] of pairs) if (outline(es) !== outline(en)) failures.push(`${es}: sections differ from ${en}`);
 
 if (failures.length) {
   console.error(failures.join("\n"));
