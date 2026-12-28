@@ -582,6 +582,11 @@ main.store-page>section{padding:0}
    VIDA assistant (assets/vida-interactions.js)
    ========================================================================= */
 .vida-chat-launcher{position:fixed;z-index:90;right:24px;bottom:22px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border:1px solid rgb(255 255 255 / .16);border-radius:var(--r-pill);color:var(--white);background:var(--ink-900);box-shadow:0 14px 38px rgb(31 21 18 / .3);font:700 var(--fs-14)/1.2 var(--font-body);cursor:pointer;transition:transform var(--dur-2) var(--ease-out),box-shadow var(--dur-2) var(--ease-out)}
+.nav-open .vida-chat-launcher{display:none}
+.hero-ask{margin-top:var(--space-5)}
+.page-hero:not(.on-white) .hero-ask a{color:var(--white)}
+.step-link{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.visit ol+p{margin-top:var(--space-5)}
 .vida-chat-launcher:hover{background:var(--accent-strong)}
 .vida-chat-launcher.is-waiting{opacity:0;visibility:hidden}
 .consulting-site .vida-chat-launcher{background:#0F1F1E}
@@ -690,7 +695,7 @@ main>section.credentials{padding-block:0 clamp(48px,6vw,88px);background:var(--s
   .gallery-list{grid-template-columns:minmax(0,1fr)}
   main>section.lineup{gap:0;padding:0}
   .lineup>img{-webkit-mask-image:none;mask-image:none}
-  .lineup>div{padding:8px var(--bleed-vw) 56px}
+  .lineup>div{padding:var(--space-6) var(--bleed-vw) 56px}
   .schools ul{flex-direction:column;gap:20px}
 }
 @media (max-width:420px){
