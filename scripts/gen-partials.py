@@ -40,12 +40,12 @@ AREAS = {
         "footer_logo": ("/brand/logo/vida-logo-academy-on-dark.webp", "VIDA Art Academy"),
         "nav_label": ("Navegación de Academy", "Academy navigation"),
         "nav": [
-            ("/es/academy/programas/", "/academy/programs/", "Programas", "Programs", False),
+            ("/es/academy/programas/", "/academy/programs/", "Clases", "Classes", False),
             ("/es/academy/campus/", "/academy/campuses/", "Campus", "Campuses", True),
             ("/es/academy/eventos/", "/academy/events/", "Eventos", "Events", False),
             ("/es/academy/tienda/", "/store/", "Tienda", "Store", False),
+            ("/es/consulting/", "/consulting/", "Para escuelas", "For schools", False),
             ("/es/about/", "/about/", "Nosotros", "About", False),
-            ("/es/contact/", "/contact/", "Contacto", "Contact", False),
         ],
         "cta": ("/es/inscripcion/", "/enrollment/", "Inscríbete", "Enroll now"),
         "footer_title": ("Academy", "Academy"),
@@ -80,6 +80,7 @@ AREAS = {
             ("/es/consulting/about/", "/consulting/about/", "Nosotros", "About", False),
             ("/es/consulting/la-huella/", "/consulting/la-huella/", "La Huella", "La Huella", False),
             ("/es/consulting/contact/", "/consulting/contact/", "Contacto", "Contact", False),
+            ("/es/academy/", "/academy/", "Clases", "Classes", False),
         ],
         "cta": ("/es/consulting/contact/", "/consulting/contact/", "Solicitar servicios", "Request services"),
         "footer_title": ("Consulting", "Consulting"),
@@ -103,10 +104,6 @@ AREAS = {
 
 
 # Consulting is reached by email and WhatsApp only (no phone line, no forms).
-UTILITY_CONTACT = {
-    "academy": '<a class="utility-phone" href="tel:+17867680422">(786) 768-0422</a>',
-    "consulting": '<a class="utility-phone" href="https://wa.me/17867680422" target="_blank" rel="noopener">WhatsApp (786) 768-0422</a>',
-}
 FOOTER_CONTACT = {
     "academy": '<a class="tel" href="tel:+17867680422">+1&nbsp;(786)&nbsp;768-0422</a>',
     "consulting": '<a href="https://wa.me/17867680422" target="_blank" rel="noopener">WhatsApp +1&nbsp;(786)&nbsp;768-0422</a>',
@@ -115,45 +112,27 @@ FOOTER_CONTACT = {
 
 def header(area):
     a = AREAS[area]
-    switch = [
-        link("/es/academy/", "/academy/", "VIDA Art Academy", cls="is-active" if area == "academy" else "",
-             extra='aria-current="true"' if area == "academy" else ""),
-        link("/es/consulting/", "/consulting/", "VIDA Art Consulting", cls="is-active" if area == "consulting" else "",
-             extra='aria-current="true"' if area == "consulting" else ""),
-    ]
     nav = "\n".join(
         link(es, en, t(tes, ten), nav=True, prefix=pre) for es, en, tes, ten, pre in a["nav"]
     )
     cta_es, cta_en, cta_tes, cta_ten = a["cta"]
     return f"""<a class="skip-link" href="#main">{t("Saltar al contenido", "Skip to content")}</a>
-<nav class="utility-bar {area}-utility" data-aria-es="Áreas de VIDA, teléfono e idioma" data-aria-en="VIDA areas, phone and language">
-<div class="utility-inner">
-<div class="identity-switch" role="group" data-aria-es="Elige un área de VIDA" data-aria-en="Choose a VIDA area">
-{switch[0]}
-{switch[1]}
-</div>
-<div class="utility-meta">
-{UTILITY_CONTACT[area]}
-<div class="lang-toggle" role="group" aria-label="Language / Idioma">
-<a data-language-switch="en" href="/" lang="en">EN</a><a data-language-switch="es" href="/es/" lang="es">ES</a>
-</div>
-</div>
-</div>
-</nav>
 <header class="header {area}-header" data-site-header>
 <div class="header-inner">
 {link(a["home"][0], a["home"][1], a["brand"], cls="brand-logo brand-" + area)}
+{link(cta_es, cta_en, t(cta_tes, cta_ten), cls="btn btn-primary btn-sm header-cta-top")}
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-{area}" data-aria-es="Menú" data-aria-en="Menu"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">{t("Menú", "Menu")}</span></button>
 <div class="header-panel" id="site-nav-{area}">
 <nav class="main-nav" data-aria-es="{a["nav_label"][0]}" data-aria-en="{a["nav_label"][1]}">
 {nav}
 </nav>
+<a class="header-lang" data-language-switch="en" href="/" lang="en">English</a>
+<a class="header-lang" data-language-switch="es" href="/es/" lang="es">Español</a>
 {link(cta_es, cta_en, t(cta_tes, cta_ten), cls="btn btn-primary btn-sm header-cta")}
 </div>
 </div>
 </header>
 <script src="/assets/nav.js" defer></script>
-<script src="/assets/lines.js" defer></script>
 """
 
 

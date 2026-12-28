@@ -8,9 +8,10 @@
 // 7. Heroes show a real photo, never an empty slot.
 // 8. No all-caps eyebrow labels, decorative numbers or internal notes in visitor copy.
 // 9. EN and ES twins have the same sections in the same order.
-// 10. A page never shows the same photo twice.
+// 10. A page never shows the same photo twice (the slices on the home keyboard aside).
 // 11. Headings never skip a level.
-// 12. The home hero lets a family pick a discipline (links into Programs), not just read about it.
+// 12. The home hero is the keyboard: twelve keys, one octave, each a working link into Programs without scripts.
+// 15. One header nav, no second utility bar; Archivo is the only typeface.
 // 13. The logo is a still image: no script or animation touches it (Pedro, 2026-12-23).
 // 14. Pages that sell something end with a next step (a button in <main>).
 const fs = require("node:fs");
@@ -51,13 +52,19 @@ for (const file of walk(ROOT)) {
     if (!/\swidth="\d+"/.test(m[0]) || !/\sheight="\d+"/.test(m[0]) || !/\salt="/.test(m[0])) failures.push(`${rel}: image without width, height or alt: ${src}`);
   }
   for (const m of html.matchAll(/data-photo-src="(\/[^"]+)"/g)) if (!fs.existsSync(path.join(ROOT, m[1]))) failures.push(`${rel}: missing image ${m[1]}`);
-  const shown = [...html.matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/full\/[^"]+)"/g)].map((m) => m[1]);
+  const shown = [...html.replace(/<ul class="octave"[\s\S]*?<\/ul>/, "").matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/full\/[^"]+)"/g)].map((m) => m[1]);
   for (const src of new Set(shown.filter((v, i) => shown.indexOf(v) !== i))) failures.push(`${rel}: photo shown twice: ${src}`);
   if (html.includes("<main")) {
     const levels = [...html.slice(html.indexOf("<main")).matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
     levels.forEach((n, i) => { if (i && n > levels[i - 1] + 1) failures.push(`${rel}: heading jumps from h${levels[i - 1]} to h${n}`); });
   }
-  if (/^(es\/)?index\.html$/.test(rel) && (html.match(/<section class="hero[\s\S]*?<\/section>/) || [""])[0].split("data-photo-src=").length < 10) failures.push(`${rel}: hero without the discipline links`);
+  if (/^(es\/)?index\.html$/.test(rel)) {
+    const keys = [...html.matchAll(/<li class="key[^"]*">\s*<a class="face" href="\/(?:es\/academy\/programas|academy\/programs)\/#class-[a-z-]+"/g)];
+    if (keys.length !== 12) failures.push(`${rel}: the keyboard needs 12 keys linking to Programs, found ${keys.length}`);
+    if (!html.includes("/assets/keys.js")) failures.push(`${rel}: keys.js not loaded`);
+  }
+  if (rel.startsWith("partials") && /utility-bar/.test(html)) failures.push(`${rel}: second navigation bar`);
+  if (/fraunces|source-sans/.test(html)) failures.push(`${rel}: preloads a retired typeface`);
   if (/data-photo="[a-z-]*hero"/.test(html)) failures.push(`${rel}: hero without a photo`);
   if (/class="eyebrow"/.test(html)) failures.push(`${rel}: eyebrow label`);
   if (/<(?:span|i)>0\d(?: ·[^<]*)?<\/(?:span|i)>/.test(html)) failures.push(`${rel}: decorative number`);
@@ -67,6 +74,8 @@ for (const file of walk(ROOT)) {
 
 for (const f of fs.readdirSync(path.join(ROOT, "assets")).filter((n) => n.endsWith(".js"))) if (/brand-logo|vida-logo|dancer-sprite/.test(fs.readFileSync(path.join(ROOT, "assets", f), "utf8"))) failures.push(`assets/${f}: script touches the logo`);
 if (/live-logo|\.lg-|vida-perf/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8"))) failures.push("styles.css: animated logo styles");
+
+if (/Fraunces|Source Sans/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8"))) failures.push("styles.css: retired typeface");
 
 const { pairs } = require("./routes");
 for (const en of ["/about/", "/academy/", "/academy/programs/", "/academy/campuses/", "/academy/events/", "/consulting/", "/consulting/services/", "/consulting/approach/", "/consulting/about/", "/consulting/la-huella/"]) {

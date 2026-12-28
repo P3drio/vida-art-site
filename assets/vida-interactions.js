@@ -45,12 +45,14 @@
 
   document.body.append(launcher, panel);
 
-  // On phones the launcher waits until the hero has scrolled away, so it never covers the page's main button.
-  const hero = document.querySelector("main > section:first-of-type .btn")?.closest("section");
+  // The launcher waits until the opening has scrolled away where it would cover
+  // something: the keyboard at any width, the page's main button on phones.
+  const keyboard = document.querySelector(".keys-hero");
+  const hero = keyboard || document.querySelector("main > section:first-of-type .btn")?.closest("section");
   const phone = window.matchMedia("(max-width: 640px)");
   if (hero && "IntersectionObserver" in window) {
     let heroVisible = true;
-    const update = () => launcher.classList.toggle("is-waiting", heroVisible && phone.matches);
+    const update = () => launcher.classList.toggle("is-waiting", heroVisible && (Boolean(keyboard) || phone.matches));
     new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; update(); }).observe(hero);
     phone.addEventListener("change", update);
     update();
