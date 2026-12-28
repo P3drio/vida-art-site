@@ -571,7 +571,7 @@ main.store-page>section{padding:0}
 .store-product-image{position:relative;aspect-ratio:4/5;background:var(--paper-200)}
 .store-product-image img{object-fit:cover;object-position:50% 20%}
 .store-more-options[hidden]{display:none}
-.store-add{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;color:var(--text-inverse);background:var(--text);box-shadow:var(--shadow-2);cursor:pointer}
+.store-add{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;color:var(--text-inverse);background:var(--text);cursor:pointer}
 .store-add svg{width:22px;height:22px}
 .store-add:hover{background:var(--accent);color:var(--on-accent)}
 .store-options{display:grid;gap:var(--space-3);margin-top:var(--space-3)}
