@@ -12,12 +12,11 @@
   <div id="site-header"></div>
   <main class="store-page" id="main">
     <aside class="store-sidebar" aria-label="Store categories">
-      <a class="store-all-link" href="#main">All Products</a>
-      <a class="store-category-link" href="#uniforms">Uniforms</a>
+      <span class="store-category-link" aria-current="page">Uniforms</span>
     </aside>
     <section class="store-collection" id="uniforms" aria-labelledby="store-title">
       <header class="store-collection-head">
-        <h1 id="store-title">All Products</h1>
+        <div><h1 id="store-title">Uniforms</h1><p class="store-count">2 products · Choose a color and size</p></div>
         <label class="store-sort">
           <span class="sr-only">Sort products</span>
           <select id="store-sort" aria-label="Sort products">
@@ -28,7 +27,7 @@
         </label>
       </header>
       <div class="store-products" id="store-products">
-        <article class="store-product" data-price="21">
+        <article class="store-product" data-id="leotard-child" data-price="21" data-sizes="2-4,4-6,6-8,8-10,10-12,12-14" data-color="black">
           <div class="store-product-image">
             <img decoding="async" fetchpriority="high" src="/assets/img/leotardo-nino.jpg" alt="Leotard (child)" width="300" height="600">
           </div>
@@ -36,7 +35,7 @@
           <p class="store-price">$21.00 USD</p>
           <a class="store-more-options" aria-label="More options: order Leotards (child) on WhatsApp (opens in a new tab)" href="https://wa.me/17867680422?text=Hi%20VIDA%2C%20I%20would%20like%20to%20order%3A%20Leotard%20%28child%29.%20Which%20sizes%20do%20you%20have%3F" target="_blank" rel="noopener">More options</a>
         </article>
-        <article class="store-product" data-price="23">
+        <article class="store-product" data-id="leotard-adult" data-price="23" data-sizes="XS,S,M,L,XL" data-color="cocoa">
           <div class="store-product-image">
             <img decoding="async" loading="lazy" src="/assets/img/leotardo-adulto.jpg" alt="Leotard (adult)" width="300" height="600">
           </div>

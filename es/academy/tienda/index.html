@@ -12,12 +12,11 @@
   <div id="site-header"></div>
   <main class="store-page" id="main">
     <aside class="store-sidebar" aria-label="Categorías de la tienda">
-      <a class="store-all-link" href="#main">Todos los productos</a>
-      <a class="store-category-link" href="#uniformes">Uniformes</a>
+      <span class="store-category-link" aria-current="page">Uniformes</span>
     </aside>
     <section class="store-collection" id="uniformes" aria-labelledby="store-title">
       <header class="store-collection-head">
-        <h1 id="store-title">Todos los productos</h1>
+        <div><h1 id="store-title">Uniformes</h1><p class="store-count">2 productos · Elige color y talla</p></div>
         <label class="store-sort">
           <span class="sr-only">Ordenar productos</span>
           <select id="store-sort" aria-label="Ordenar productos">
@@ -28,7 +27,7 @@
         </label>
       </header>
       <div class="store-products" id="store-products">
-        <article class="store-product" data-price="21">
+        <article class="store-product" data-id="leotard-child" data-price="21" data-sizes="2-4,4-6,6-8,8-10,10-12,12-14" data-color="black">
           <div class="store-product-image">
             <img decoding="async" fetchpriority="high" src="/assets/img/leotardo-nino.jpg" alt="Leotardo infantil" width="300" height="600">
           </div>
@@ -36,7 +35,7 @@
           <p class="store-price">$21.00 USD</p>
           <a class="store-more-options" aria-label="Más opciones: pedir Leotardo (niño) por WhatsApp (abre en otra pestaña)" href="https://wa.me/17867680422?text=Hola%20VIDA%2C%20quiero%20pedir%3A%20Leotardo%20%28ni%C3%B1o%29.%20%C2%BFQu%C3%A9%20tallas%20tienen%3F" target="_blank" rel="noopener">Más opciones</a>
         </article>
-        <article class="store-product" data-price="23">
+        <article class="store-product" data-id="leotard-adult" data-price="23" data-sizes="XS,S,M,L,XL" data-color="cocoa">
           <div class="store-product-image">
             <img decoding="async" loading="lazy" src="/assets/img/leotardo-adulto.jpg" alt="Leotardo adulto" width="300" height="600">
           </div>
