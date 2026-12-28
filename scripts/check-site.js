@@ -83,6 +83,8 @@ if (/live-logo|\.lg-|vida-perf/.test(fs.readFileSync(path.join(ROOT, "styles.css
 
 if (/Archivo/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8"))) failures.push("styles.css: retired typeface");
 
+if (/cobalt|#26278A|#1F4FD1/i.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8"))) failures.push("styles.css: a blue that is not in VIDA's palette (wine, red, gold, deep teal, ivory from the logos)");
+
 const { pairs } = require("./routes");
 for (const en of ["/about/", "/academy/", "/academy/programs/", "/academy/campuses/", "/academy/events/", "/", "/consulting/services/", "/consulting/approach/", "/consulting/about/", "/consulting/la-huella/"]) {
   for (const url of pairs.find((p) => p[1] === en)) if (!/<main[\s\S]*class="btn[\s\S]*<\/main>/.test(fs.readFileSync(path.join(ROOT, url, "index.html"), "utf8"))) failures.push(`${url}: ends without a next step`);

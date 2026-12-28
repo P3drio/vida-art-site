@@ -24,14 +24,14 @@
   --line-200:#E6D6C4;
   --line-300:#D9C3AC;
   --night-900:#140E10;
+  --wine-900:#4A0F1C;
   --wine-700:#7C1F2A;
   --red-600:#9B1C2E;
   --red-500:#B32437;
-  --gold-400:#E8A317;
-  --gold-300:#F2C76B;
-  --gold-200:#F6D58A;
+  --gold-400:#C8A868;
+  --gold-300:#D9BF86;
+  --gold-200:#E8D5AA;
   --gold-text:#8A6212;
-  --cobalt-700:#26278A;
   --teal-700:#05565A;
   --teal-600:#076B6F;
   --teal-100:#E6F0ED;
@@ -55,9 +55,9 @@
   --highlight:var(--gold-400);
   --highlight-soft:var(--gold-200);
   --on-accent:var(--white);
-  --focus:#1F4FD1;
-  --stage:var(--cobalt-700);        /* the ground a page opens and closes on */
-  --on-stage:#D9D9F4;
+  --focus:var(--wine-700);
+  --stage:var(--wine-900);        /* the ground a page opens and closes on */
+  --on-stage:#F0DDD3;
   --stage-dim:#EDBDBF;
   --band-teal:#0C3B40;           /* large type only */
   --stage-rule:rgb(255 255 255 / .26);
@@ -122,9 +122,15 @@
   --accent:var(--teal-600);
   --accent-strong:var(--teal-700);
   --accent-soft:#E3EEEB;
-  --highlight:#A8864F;
-  --highlight-soft:#D8C3A0;
+  --highlight:var(--gold-400);
+  --highlight-soft:var(--gold-200);
 }
+
+/* Focus ring turns gold on the dark grounds */
+:is(.gallery,.page-hero:not(.on-white),.enroll-hero,.contact,.cta-panel,.huella,.end-band,.band-dark,.band-wine,.credentials,.site-footer){--focus:var(--gold-300)}
+.consulting-site{--focus:var(--teal-700)}
+.consulting-site :is(.page-hero,.contact,.band-dark,.band-wine,.credentials,.site-footer){--focus:var(--gold-300)}
+.consulting-site .cta-panel{--focus:var(--teal-700)}
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
