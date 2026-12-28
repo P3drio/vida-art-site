@@ -9,3 +9,5 @@ Bilingual (ES/EN) website for VIDA Art, built and run by the jarvis-agency offic
 - Local preview: `node scripts/build-static.js && python3 -m http.server -d dist`.
 
 No personal data and no secret values in this repo. Env var names go in `.env.example`.
+
+Consulting's own domain (vidaartconsulting.com): set `CONSULTING_ORIGIN=https://vidaartconsulting.com` in Vercel so Consulting pages get canonical/og URLs on that domain; then add the domain to the Vercel project and a host-based redirect of `/` → `/consulting/` and `/es/` → `/es/consulting/` in `vercel.json`. Check: `node tests/consulting-domain.test.js`.

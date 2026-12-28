@@ -1,9 +1,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { pairs } = require("./routes");
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "dist");
-const SKIP = new Set([".git", ".vercel", "node_modules", "dist"]);
+const SKIP = new Set([".git", ".vercel", "node_modules", "dist", "docs", "tests"]);
 
 function copyTree(source, target) {
   fs.mkdirSync(target, { recursive: true });
@@ -87,23 +88,13 @@ function findHtml(dir, list = []) {
 fs.rmSync(OUT, { recursive: true, force: true });
 copyTree(ROOT, OUT);
 
-// [Spanish, English]. English is the primary language at the root; Spanish lives under /es/.
-const pairs = [
-  ["/es/", "/"], ["/es/about/", "/about/"], ["/es/academy/", "/academy/"],
-  ["/es/academy/programas/", "/academy/programs/"], ["/es/academy/campus/", "/academy/campuses/"],
-  ["/es/academy/campus/heritage/", "/academy/campuses/heritage/"], ["/es/academy/campus/somerset/", "/academy/campuses/somerset/"],
-  ["/es/academy/eventos/", "/academy/events/"], ["/es/academy/tienda/", "/store/"],
-  ["/es/inscripcion/", "/enrollment/"], ["/es/blog/", "/blog/"], ["/es/blog/after-school/", "/blog/after-school/"],
-  ["/es/blog/arte-y-aprendizaje/", "/blog/arts-and-learning/"], ["/es/blog/la-huella/", "/blog/la-huella/"],
-  ["/es/contact/", "/contact/"], ["/es/la-huella/", "/la-huella/"], ["/es/consulting/", "/consulting/"],
-  ["/es/consulting/services/", "/consulting/services/"], ["/es/consulting/approach/", "/consulting/approach/"],
-  ["/es/consulting/about/", "/consulting/about/"], ["/es/consulting/la-huella/", "/consulting/la-huella/"],
-  ["/es/consulting/contact/", "/consulting/contact/"]
-];
 
 const SITE = "https://vida-art-site.vercel.app";
+// Consulting's own domain: set CONSULTING_ORIGIN (e.g. in Vercel env) once it is live.
+const CONSULTING_ORIGIN = (process.env.CONSULTING_ORIGIN || SITE).replace(/\/$/, "");
 
-function headTags(language, route, alternate, html) {
+function headTags(language, route, alternate, html, origin) {
+  const SITE = origin;
   const es = language === "es" ? route : alternate;
   const en = language === "en" ? route : alternate;
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "VIDA Art";
@@ -146,7 +137,7 @@ for (const file of findHtml(OUT)) {
   html = html.replace(/<div id="site-footer"><\/div>/, footer);
   html = html.replace(/\s*<script src="\/assets\/site-shell\.js" defer><\/script>/g, "");
   html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
-  if (!html.includes('rel="canonical"')) html = html.replace("</head>", headTags(language, route, alternate, html) + "</head>");
+  if (!html.includes('rel="canonical"')) html = html.replace("</head>", headTags(language, route, alternate, html, consulting ? CONSULTING_ORIGIN : SITE) + "</head>");
   html = html.replace(/<body([^>]*)>/, (full, attrs) => {
     const className = consulting ? "consulting-site" : "academy-site";
     if (/\sclass="[^"]*"/.test(attrs)) {

@@ -11,6 +11,7 @@ Rebuild of the owner's logo (original 217x204 px) as vector. Same mark, same com
 | `vida-logo-header.svg` / `-1200x300.png` | Horizontal (icon left, wordmark right), for dark headers. |
 | `vida-logo-header-on-light.svg` / `-1200x300.png` | Same, for the cream header. |
 | `vida-logo-academy-on-light.webp` / `-on-dark.webp` | Site header (cream) and footer (dark) for Academy pages, cropped, 297×112 (2× of 149×56). |
+| `vida-logo-consulting-ink.webp` | Consulting header: the same mark in dark teal ink, still. |
 | `vida-logo-consulting-*` (`.webp`, `-header-*-1200x300.png`) | Same mark and "VIDA"; bottom line reads ART CONSULTING (Inter Medium, same golds), for Consulting pages. |
 | `vida-icon.svg` / `vida-icon-512.png` | Site icon / favicon source (mark only, dark square). |
 | `vida-logo-comparison.png` | Original vs new, same size. |
