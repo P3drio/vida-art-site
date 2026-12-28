@@ -6,7 +6,6 @@
   const consulting = body.classList.contains("consulting-site");
   const emailAddress = "vidaartacademy@gmail.com";
 
-  // Scroll reveals live in /assets/reveal.js (shared by every page).
 
   // Lightweight FAQ assistant. It does not claim to be a generative AI service.
   const launcher = document.createElement("button");
@@ -45,6 +44,17 @@
     '</div>';
 
   document.body.append(launcher, panel);
+
+  // On phones the launcher waits until the hero has scrolled away, so it never covers the page's main button.
+  const hero = document.querySelector("main > section:first-of-type .btn")?.closest("section");
+  const phone = window.matchMedia("(max-width: 640px)");
+  if (hero && "IntersectionObserver" in window) {
+    let heroVisible = true;
+    const update = () => launcher.classList.toggle("is-waiting", heroVisible && phone.matches);
+    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; update(); }).observe(hero);
+    phone.addEventListener("change", update);
+    update();
+  }
 
   const messages = panel.querySelector(".vida-chat-messages");
   const quick = panel.querySelector(".vida-chat-quick");

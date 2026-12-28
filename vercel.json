@@ -4,36 +4,23 @@
   "framework": null,
   "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "vidaartconsulting.com"
-        }
-      ],
-      "destination": "/consulting/",
+      "source": "/consulting",
+      "destination": "/",
       "permanent": false
     },
     {
-      "source": "/es",
-      "has": [
-        {
-          "type": "host",
-          "value": "vidaartconsulting.com"
-        }
-      ],
-      "destination": "/es/consulting/",
+      "source": "/consulting/",
+      "destination": "/",
       "permanent": false
     },
     {
-      "source": "/es/",
-      "has": [
-        {
-          "type": "host",
-          "value": "vidaartconsulting.com"
-        }
-      ],
-      "destination": "/es/consulting/",
+      "source": "/es/consulting",
+      "destination": "/es/",
+      "permanent": false
+    },
+    {
+      "source": "/es/consulting/",
+      "destination": "/es/",
       "permanent": false
     },
     {
