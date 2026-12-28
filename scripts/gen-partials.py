@@ -44,7 +44,7 @@ AREAS = {
             ("/es/academy/campus/", "/academy/campuses/", "Campus", "Campuses", True),
             ("/es/academy/eventos/", "/academy/events/", "Eventos", "Events", False),
             ("/es/academy/tienda/", "/store/", "Tienda", "Store", False),
-            ("/es/consulting/", "/consulting/", "Para escuelas", "For schools", False),
+            ("/es/consulting/", "/consulting/", "Consulting", "Consulting", False),
             ("/es/about/", "/about/", "Nosotros", "About", False),
         ],
         "cta": ("/es/inscripcion/", "/enrollment/", "Inscríbete", "Enroll now"),
