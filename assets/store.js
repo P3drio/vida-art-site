@@ -28,6 +28,11 @@
   ];
   const WA = "https://wa.me/17867680422?text=";
   const KEY = "vida-cart";
+  // Color photos are listed in the page (a <template>, so nothing loads until a color is picked).
+  const photos = {};
+  const tpl = document.querySelector(".store-color-photos");
+  if (tpl) tpl.content.querySelectorAll("img[data-color]").forEach((i) => { photos[i.dataset.color] = i.getAttribute("src"); });
+  const photo = (k, fallback) => photos[k] || fallback.replace(/[^/]+$/, "") + COLORS.find((x) => x.k === k).img;
   const money = (n) => "$" + n.toFixed(2) + " USD";
   const colorName = (k) => { const c = COLORS.find((x) => x.k === k); return c ? (es ? c.es : c.en) : k; };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -90,10 +95,10 @@
     const img = card.querySelector(".store-product-image img");
     const name = card.querySelector("h2").textContent.trim();
     const price = Number(card.dataset.price);
-    const base = img.getAttribute("src").replace(/[^/]+$/, "");
     const fallback = card.querySelector(".store-more-options");
     if (fallback) fallback.hidden = true;
-    COLORS.forEach((c) => { const pre = new Image(); pre.src = base + c.img; });
+    const first = img.getAttribute("src");
+    COLORS.forEach((c) => { const pre = new Image(); pre.src = photo(c.k, first); });
     const color = group(T.color, COLORS.map((c) => c.k), (b, k) => {
       const c = COLORS.find((x) => x.k === k);
       b.classList.add("store-swatch");
@@ -101,7 +106,7 @@
       b.dataset.label = es ? c.es : c.en;
       b.setAttribute("aria-label", b.dataset.label);
       b.title = b.dataset.label;
-    }, (k) => { img.src = base + COLORS.find((x) => x.k === k).img; img.alt = name + " · " + colorName(k); });
+    }, (k) => { img.src = photo(k, first); img.alt = name + " · " + colorName(k); });
     const sizes = card.dataset.sizes.split(",");
     const size = group(T.size, sizes, (b, v) => { b.textContent = v; b.dataset.label = v; }, () => { card.classList.remove("needs-size"); hint.textContent = ""; });
     const hint = el("p", "store-hint");
@@ -223,8 +228,7 @@
     cart.forEach((line) => {
       const li = el("li", "store-line");
       const pic = el("img");
-      const ref = grid.querySelector(".store-product-image img");
-      pic.src = ref.getAttribute("src").replace(/[^/]+$/, "") + line.img;
+      pic.src = photo(line.color, grid.querySelector(".store-product-image img").getAttribute("src"));
       pic.alt = "";
       pic.width = 64; pic.height = 64;
       const info = el("div", "store-line-info");
