@@ -7,7 +7,7 @@ const pairs = [
   ["/es/academy/eventos/", "/academy/events/"], ["/es/academy/tienda/", "/store/"],
   ["/es/inscripcion/", "/enrollment/"], ["/es/blog/", "/blog/"], ["/es/blog/after-school/", "/blog/after-school/"],
   ["/es/blog/arte-y-aprendizaje/", "/blog/arts-and-learning/"], ["/es/blog/la-huella/", "/blog/la-huella/"],
-  ["/es/contact/", "/contact/"], ["/es/la-huella/", "/la-huella/"], ["/es/consulting/", "/consulting/"],
+  ["/es/contact/", "/contact/"], ["/es/la-huella/", "/la-huella/"],
   ["/es/consulting/services/", "/consulting/services/"], ["/es/consulting/approach/", "/consulting/approach/"],
   ["/es/consulting/about/", "/consulting/about/"], ["/es/consulting/la-huella/", "/consulting/la-huella/"],
   ["/es/consulting/contact/", "/consulting/contact/"]

@@ -67,6 +67,8 @@ function localizePartial(html, language, currentPath, alternatePath) {
       next = next.replace(/\saria-current="page"/g, "");
       if (active) next += ' aria-current="page"';
     }
+    const to = next.match(/\sdata-language-switch="([^"]*)"/);
+    if (to) next = next.replace(/\shref="[^"]*"/, ' href="' + (to[1] === language ? currentPath : alternatePath) + '"');
     next = next.replace(/\sdata-language-switch="[^"]*"/g, "")
       .replace(/\sdata-nav-link/g, "")
       .replace(/\sdata-match(?:-en)?="[^"]*"/g, "")
@@ -124,7 +126,8 @@ for (const file of findHtml(OUT)) {
 
   const relative = path.relative(OUT, file).split(path.sep).join("/");
   const language = relative.startsWith("es/") ? "es" : "en";
-  const consulting = /^(es\/)?consulting\//.test(relative);
+  // The root is the Consulting landing page.
+  const consulting = /^(es\/)?(consulting\/|index\.html$)/.test(relative);
   const area = consulting ? "consulting" : "academy";
   let route = "/" + relative.replace(/index\.html$/, "");
   if (!route.endsWith("/")) route += "/";
@@ -137,7 +140,7 @@ for (const file of findHtml(OUT)) {
   html = html.replace(/<div id="site-footer"><\/div>/, footer);
   html = html.replace(/\s*<script src="\/assets\/site-shell\.js" defer><\/script>/g, "");
   html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
-  if (!html.includes('rel="canonical"')) html = html.replace("</head>", headTags(language, route, alternate, html, consulting ? CONSULTING_ORIGIN : SITE) + "</head>");
+  if (!html.includes('rel="canonical"')) html = html.replace("</head>", headTags(language, route, alternate, html, /^(es\/)?consulting\//.test(relative) ? CONSULTING_ORIGIN : SITE) + "</head>");
   html = html.replace(/<body([^>]*)>/, (full, attrs) => {
     const className = consulting ? "consulting-site" : "academy-site";
     if (/\sclass="[^"]*"/.test(attrs)) {

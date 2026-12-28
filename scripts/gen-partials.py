@@ -32,7 +32,7 @@ def link(es_href, en_href, inner, cls="", nav=False, prefix=False, extra=""):
 
 AREAS = {
     "academy": {
-        "home": ("/es/", "/"),
+        "home": ("/es/academy/", "/academy/"),
         "brand": (
             '<img src="/brand/logo/vida-logo-academy-on-light.webp" width="149" height="56" '
             'alt="VIDA Art Academy" decoding="async">'
@@ -44,7 +44,7 @@ AREAS = {
             ("/es/academy/campus/", "/academy/campuses/", "Campus", "Campuses", True),
             ("/es/academy/eventos/", "/academy/events/", "Eventos", "Events", False),
             ("/es/academy/tienda/", "/store/", "Tienda", "Store", False),
-            ("/es/consulting/", "/consulting/", "Consulting", "Consulting", False),
+            ("/es/", "/", "Consulting", "Consulting", False),
             ("/es/about/", "/about/", "Nosotros", "About", False),
         ],
         "cta": ("/es/inscripcion/", "/enrollment/", "Inscríbete", "Enroll now"),
@@ -61,13 +61,13 @@ AREAS = {
             ("/es/about/", "/about/", "Nosotros", "About"),
             ("/es/blog/", "/blog/", "Blog", "Blog"),
             ("/es/la-huella/", "/la-huella/", "La Huella de España", "La Huella de España"),
-            ("/es/consulting/", "/consulting/", "VIDA Art Consulting", "VIDA Art Consulting"),
+            ("/es/", "/", "VIDA Art Consulting", "VIDA Art Consulting"),
             ("/es/contact/", "/contact/", "Contacto", "Contact"),
         ],
         "tagline": ("Artes, cultura y educación en Miami-Dade desde 2012.", "Arts, culture and education in Miami-Dade since 2012."),
     },
     "consulting": {
-        "home": ("/es/consulting/", "/consulting/"),
+        "home": ("/es/", "/"),
         "brand": (
             '<img src="/brand/logo/vida-logo-consulting-ink.webp" width="151" height="56" '
             'alt="VIDA Art Consulting" decoding="async">'
@@ -85,7 +85,7 @@ AREAS = {
         "cta": ("/es/consulting/contact/", "/consulting/contact/", "Solicitar servicios", "Request services"),
         "footer_title": ("Consulting", "Consulting"),
         "footer_nav": [
-            ("/es/consulting/", "/consulting/", "VIDA Art Consulting", "VIDA Art Consulting"),
+            ("/es/", "/", "VIDA Art Consulting", "VIDA Art Consulting"),
             ("/es/consulting/services/", "/consulting/services/", "Servicios", "Services"),
             ("/es/consulting/approach/", "/consulting/approach/", "Enfoque", "Approach"),
             ("/es/consulting/about/", "/consulting/about/", "Nosotros", "About"),
@@ -96,7 +96,6 @@ AREAS = {
             ("/es/academy/", "/academy/", "VIDA Art Academy", "VIDA Art Academy"),
             ("/es/academy/programas/", "/academy/programs/", "Programas", "Programs"),
             ("/es/blog/", "/blog/", "Blog", "Blog"),
-            ("/es/", "/", "Inicio VIDA Art", "VIDA Art home"),
         ],
         "tagline": ("Estrategia educativa y artes para escuelas e instituciones.", "Education strategy and the arts for schools and institutions."),
     },

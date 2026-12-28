@@ -10,7 +10,8 @@
 // 9. EN and ES twins have the same sections in the same order.
 // 10. A page never shows the same photo twice.
 // 11. Headings never skip a level.
-// 12. The home page opens on the dancers and lets a family pick a discipline from a gallery that links into Programs.
+// 16. The main landing page is Consulting, with a way to the classes; no second copy at /consulting/.
+// 12. The Academy page opens on the dancers and lets a family pick a discipline from a gallery that links into Programs.
 // 15. One header nav, no second utility bar; VIDA's typefaces (Fraunces, Source Sans 3).
 // 13. The logo is a still image: no script or animation touches it (Pedro, 2026-12-23).
 // 14. Pages that sell something end with a next step (a button in <main>).
@@ -59,9 +60,14 @@ for (const file of walk(ROOT)) {
     levels.forEach((n, i) => { if (i && n > levels[i - 1] + 1) failures.push(`${rel}: heading jumps from h${levels[i - 1]} to h${n}`); });
   }
   if (/^(es\/)?index\.html$/.test(rel)) {
+    if (!/<title>[^<]*VIDA Art Consulting/.test(html)) failures.push(`${rel}: main landing page is not Consulting`);
+    if (!/<section class="page-section split-copy families">[\s\S]*?href="\/(es\/)?academy\/"/.test(html)) failures.push(`${rel}: main landing page has no way to the classes`);
+  }
+  if (/^(es\/)?consulting\/index\.html$/.test(rel)) failures.push(`${rel}: second copy of the main landing page`);
+  if (/^(es\/)?academy\/index\.html$/.test(rel)) {
     const figs = [...html.matchAll(/<a class="fig [^"]*" href="\/(?:es\/academy\/programas|academy\/programs)\/#class-[a-z-]+"/g)];
     if (figs.length !== 6) failures.push(`${rel}: the gallery needs 6 disciplines linking to Programs, found ${figs.length}`);
-    if (!/<section class="hero-dancers"/.test(html)) failures.push(`${rel}: home does not open on the dancers`);
+    if (!/<section class="hero-dancers"/.test(html)) failures.push(`${rel}: Academy does not open on the dancers`);
   }
   if (rel.startsWith("partials") && /utility-bar/.test(html)) failures.push(`${rel}: second navigation bar`);
   if (/archivo/i.test(html)) failures.push(`${rel}: preloads a retired typeface`);
@@ -78,7 +84,7 @@ if (/live-logo|\.lg-|vida-perf/.test(fs.readFileSync(path.join(ROOT, "styles.css
 if (/Archivo/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8"))) failures.push("styles.css: retired typeface");
 
 const { pairs } = require("./routes");
-for (const en of ["/about/", "/academy/", "/academy/programs/", "/academy/campuses/", "/academy/events/", "/consulting/", "/consulting/services/", "/consulting/approach/", "/consulting/about/", "/consulting/la-huella/"]) {
+for (const en of ["/about/", "/academy/", "/academy/programs/", "/academy/campuses/", "/academy/events/", "/", "/consulting/services/", "/consulting/approach/", "/consulting/about/", "/consulting/la-huella/"]) {
   for (const url of pairs.find((p) => p[1] === en)) if (!/<main[\s\S]*class="btn[\s\S]*<\/main>/.test(fs.readFileSync(path.join(ROOT, url, "index.html"), "utf8"))) failures.push(`${url}: ends without a next step`);
 }
 const outline = (url) => {

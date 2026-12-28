@@ -10,8 +10,8 @@ const ORIGIN = "https://consulting.example.test";
 execFileSync("node", ["scripts/build-static.js"], { cwd: ROOT, env: { ...process.env, CONSULTING_ORIGIN: ORIGIN }, stdio: "ignore" });
 
 const read = (p) => fs.readFileSync(path.join(ROOT, "dist", p, "index.html"), "utf8");
-const pages = ["consulting", "consulting/services", "consulting/approach", "consulting/about", "consulting/la-huella", "consulting/contact"];
-const all = pages.flatMap((p) => [p, "es/" + p]);
+const pages = ["", "consulting/services", "consulting/approach", "consulting/about", "consulting/la-huella", "consulting/contact"];
+const all = pages.flatMap((p) => [p, p ? "es/" + p : "es"]);
 let failures = 0;
 const check = (name, fn) => { try { fn(); console.log("ok   " + name); } catch (e) { failures++; console.log("FAIL " + name + "\n     " + e.message); } };
 
@@ -24,8 +24,10 @@ for (const p of all) {
     assert.match(html, /mailto:vidaartacademy@gmail\.com/);
     assert.match(html, /https:\/\/wa\.me\/17867680422/);
   });
-  check(p + ": canonical on the Consulting origin", () => {
-    assert.match(html, new RegExp('rel="canonical" href="' + ORIGIN + "/" + p + '/"'));
+  check(p + ": canonical on the right origin", () => {
+    // The root is the main landing page, so it stays on the main origin.
+    const origin = p.startsWith("consulting") || p.startsWith("es/consulting") ? ORIGIN : "https://vida-art-site.vercel.app";
+    assert.match(html, new RegExp('rel="canonical" href="' + origin + "/" + (p ? p + "/" : "") + '"'));
   });
 }
 for (const p of ["consulting/contact", "es/consulting/contact"]) {
@@ -45,16 +47,17 @@ for (const [p, words] of [["consulting/approach", ["Curriculum alignment", "Coac
     for (const w of words) assert.ok(!main.includes(w), "still lists: " + w);
   });
 }
-for (const p of ["consulting", "es/consulting"]) {
+for (const p of ["", "es"]) {
   check(p + ": overview has no founder bio", () => {
     assert.ok(!/class="founder"|Adriana Vega/.test(read(p)), "founder bio on overview");
   });
 }
-check("vercel.json sends vidaartconsulting.com root to Consulting", () => {
+check("vercel.json sends the old Consulting URL to the root without looping", () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
-  const hit = (src) => cfg.redirects.find((r) => r.source === src && (r.has || []).some((h) => h.type === "host" && h.value === "vidaartconsulting.com"));
-  assert.equal(hit("/")?.destination, "/consulting/");
-  assert.equal(hit("/es/")?.destination, "/es/consulting/");
+  const to = (src) => cfg.redirects.find((r) => r.source === src)?.destination;
+  assert.equal(to("/consulting/"), "/");
+  assert.equal(to("/es/consulting/"), "/es/");
+  assert.ok(!cfg.redirects.some((r) => ["/", "/es", "/es/"].includes(r.source)), "redirect away from the landing page");
 });
 console.log(failures ? failures + " failing" : "all passing");
 process.exit(failures ? 1 : 0);
