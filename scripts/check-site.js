@@ -1,5 +1,5 @@
 // Site guardrails, no dependencies: `node scripts/check-site.js`. Exits 1 on any failure.
-// 1. No stock-photo hotlinks (Pexels): VIDA's own photos replace them (docs/photo-plan.md).
+// 1. Stock photos (Pedro, 2026-12-28) are self-hosted in assets/img/stock/, never hotlinked; each one has its source page in docs/photo-plan.md, a file at least 1600 px on its long side, and alt text that never calls it VIDA.
 // 2. Every page with a skip link has its #main target.
 // 3. Photo placeholders are decorative and name their slot in docs/photo-plan.md.
 // 4. Class cards never repeat their heading inside the image area.
@@ -36,7 +36,7 @@ function walk(dir, out = []) {
 for (const file of walk(ROOT)) {
   const rel = path.relative(ROOT, file);
   const html = fs.readFileSync(file, "utf8");
-  if (/images\.pexels\.com/.test(html)) failures.push(`${rel}: Pexels hotlink`);
+  if (/images\.pexels\.com|images\.unsplash\.com|cdn\.pixabay\.com/.test(html)) failures.push(`${rel}: stock photo hotlink`);
   const usesShell = !rel.startsWith("partials") && (html.includes('id="site-header"') || html.includes('class="skip-link"'));
   if (usesShell && !/\sid="main"/.test(html)) failures.push(`${rel}: skip link has no #main target`);
   for (const m of html.matchAll(/<div class="photo-ph[^"]*"([^>]*)>/g)) {
@@ -50,10 +50,16 @@ for (const file of walk(ROOT)) {
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
     const src = (m[0].match(/\ssrc="(\/[^"]+)"/) || [])[1];
     if (src && !fs.existsSync(path.join(ROOT, src))) failures.push(`${rel}: missing image ${src}`);
+    if (/^\/assets\/img\/stock\//.test(src || "")) {
+      const size = ["width", "height"].map((a) => +(m[0].match(new RegExp(`\\s${a}="(\\d+)"`)) || [, 0])[1]);
+      if (Math.max(...size) < 1600) failures.push(`${rel}: low-resolution stock photo: ${src}`);
+      if (/\salt="[^"]*VIDA/i.test(m[0])) failures.push(`${rel}: stock photo described as VIDA: ${src}`);
+      if (!plan.split("\n").some((l) => l.includes("`" + path.basename(src, ".webp") + "`") && /https:\/\/(www\.pexels\.com|unsplash\.com)\//.test(l))) failures.push(`${rel}: stock photo without a source in docs/photo-plan.md: ${src}`);
+    }
     if (!/\swidth="\d+"/.test(m[0]) || !/\sheight="\d+"/.test(m[0]) || !/\salt="/.test(m[0])) failures.push(`${rel}: image without width, height or alt: ${src}`);
   }
   for (const m of html.matchAll(/data-photo-src="(\/[^"]+)"/g)) if (!fs.existsSync(path.join(ROOT, m[1]))) failures.push(`${rel}: missing image ${m[1]}`);
-  const shown = [...html.matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/full\/[^"]+)"/g)].map((m) => m[1]);
+  const shown = [...html.matchAll(/<img\b[^>]*\ssrc="(\/assets\/img\/(?:full|stock)\/[^"]+)"/g)].map((m) => m[1]);
   for (const src of new Set(shown.filter((v, i) => shown.indexOf(v) !== i))) failures.push(`${rel}: photo shown twice: ${src}`);
   if (html.includes("<main")) {
     const levels = [...html.slice(html.indexOf("<main")).matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);

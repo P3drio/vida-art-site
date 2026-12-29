@@ -164,6 +164,7 @@ def footer(area):
 </div>
 <div class="footer-bottom">
 <span>© 2026 VIDA Art</span>
+<span>{t("Algunas fotos son ilustrativas (Pexels).", "Some photos are illustrative (Pexels).")}</span>
 <span>{t("Arte con propósito. Cultura con raíces.", "Art with purpose. Culture with roots.")}</span>
 <span class="footer-lang"><a data-language-switch="en" href="/" lang="en">English</a><a data-language-switch="es" href="/es/" lang="es">Español</a></span>
 </div>
